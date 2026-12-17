@@ -1,0 +1,481 @@
+{
+  "pastExams": [
+    {
+      "id": "lgs-2026",
+      "year": 2026,
+      "date": "2026-06-13",
+      "title": "2026 LGS",
+      "booklet": "A",
+      "status": "published",
+      "source": {
+        "type": "meb_cikmis",
+        "title": "2026 Merkezî Sınav (LGS) A kitapçığı",
+        "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2026/06/trlgs/a_2026_sozel.pdf",
+        "year": 2026
+      },
+      "sessions": [
+        {
+          "id": "lgs-2026-sozel",
+          "session": "sozel",
+          "durationMinutes": 75,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2026/06/trlgs/a_2026_sozel.pdf",
+          "parts": [
+            {
+              "subject": "turkce",
+              "key": "ABDADCADABDCACDCBDCB"
+            },
+            {
+              "subject": "inkilap",
+              "key": "BDCACABDBC"
+            },
+            {
+              "subject": "din",
+              "key": "DCAACBDCAB"
+            },
+            {
+              "subject": "ingilizce",
+              "key": "DCADBBDACB"
+            }
+          ]
+        },
+        {
+          "id": "lgs-2026-sayisal",
+          "session": "sayisal",
+          "durationMinutes": 80,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2026/06/trlgs/a_2026_sayisal.pdf",
+          "parts": [
+            {
+              "subject": "matematik",
+              "key": "BBDCBCADDABDACACDBBC"
+            },
+            {
+              "subject": "fen",
+              "key": "CADBACBDBCBADCADBCAB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lgs-2025",
+      "year": 2025,
+      "date": "2025-06-15",
+      "title": "2025 LGS",
+      "booklet": "A",
+      "status": "published",
+      "source": {
+        "type": "meb_cikmis",
+        "title": "2025 Merkezî Sınav (LGS) A kitapçığı",
+        "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/06/lgs/2025sozel.pdf",
+        "year": 2025
+      },
+      "sessions": [
+        {
+          "id": "lgs-2025-sozel",
+          "session": "sozel",
+          "durationMinutes": 75,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/06/lgs/2025sozel.pdf",
+          "parts": [
+            {
+              "subject": "turkce",
+              "key": "BACDCDBDCADCDABCCBAB"
+            },
+            {
+              "subject": "inkilap",
+              "key": "CADBADCBBD"
+            },
+            {
+              "subject": "din",
+              "key": "CDBBADBCAA"
+            },
+            {
+              "subject": "ingilizce",
+              "key": "ACDBCACDDB"
+            }
+          ]
+        },
+        {
+          "id": "lgs-2025-sayisal",
+          "session": "sayisal",
+          "durationMinutes": 80,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/06/lgss/2025sayisal.pdf",
+          "parts": [
+            {
+              "subject": "matematik",
+              "key": "DCCBADABDDBCCBBDACBA"
+            },
+            {
+              "subject": "fen",
+              "key": "ACDCBDADBCCBADACBCAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lgs-2024",
+      "year": 2024,
+      "date": "2024-06-02",
+      "title": "2024 LGS",
+      "booklet": "A",
+      "status": "published",
+      "source": {
+        "type": "meb_cikmis",
+        "title": "2024 Merkezî Sınav (LGS) A kitapçığı",
+        "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2024/06/lgs/2024sozel.pdf",
+        "year": 2024
+      },
+      "sessions": [
+        {
+          "id": "lgs-2024-sozel",
+          "session": "sozel",
+          "durationMinutes": 75,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2024/06/lgs/2024sozel.pdf",
+          "parts": [
+            {
+              "subject": "turkce",
+              "key": "ACDCADCBACBDAABCBDDC"
+            },
+            {
+              "subject": "inkilap",
+              "key": "ABADCDBCAB"
+            },
+            {
+              "subject": "din",
+              "key": "CDABCCBDBA"
+            },
+            {
+              "subject": "ingilizce",
+              "key": "BDADCBACCD"
+            }
+          ]
+        },
+        {
+          "id": "lgs-2024-sayisal",
+          "session": "sayisal",
+          "durationMinutes": 80,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2024/06/lgs/2024sayisal.pdf",
+          "parts": [
+            {
+              "subject": "matematik",
+              "key": "DBABBDAABBCDADCCDCBC"
+            },
+            {
+              "subject": "fen",
+              "key": "BDDABCDACDBACACDBABC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lgs-2023",
+      "year": 2023,
+      "date": "2023-06-04",
+      "title": "2023 LGS",
+      "booklet": "A",
+      "status": "published",
+      "source": {
+        "type": "meb_cikmis",
+        "title": "2023 Merkezî Sınav (LGS) A kitapçığı",
+        "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2023/06/2023_sozel.pdf",
+        "year": 2023
+      },
+      "sessions": [
+        {
+          "id": "lgs-2023-sozel",
+          "session": "sozel",
+          "durationMinutes": 75,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2023/06/2023_sozel.pdf",
+          "parts": [
+            {
+              "subject": "turkce",
+              "key": "ACDCBCBADCBBDABBADDC"
+            },
+            {
+              "subject": "inkilap",
+              "key": "CDCBADCDAB"
+            },
+            {
+              "subject": "din",
+              "key": "BCDCADBADC"
+            },
+            {
+              "subject": "ingilizce",
+              "key": "ADCBADBCAC"
+            }
+          ]
+        },
+        {
+          "id": "lgs-2023-sayisal",
+          "session": "sayisal",
+          "durationMinutes": 80,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2023/06/2023_sayisal.pdf",
+          "parts": [
+            {
+              "subject": "matematik",
+              "key": "CABDBCBABCBDCADBADCA"
+            },
+            {
+              "subject": "fen",
+              "key": "ADBCBCADABBCDBACADCD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lgs-2022",
+      "year": 2022,
+      "date": "2022-06-05",
+      "title": "2022 LGS",
+      "booklet": "A",
+      "status": "published",
+      "source": {
+        "type": "meb_cikmis",
+        "title": "2022 Merkezî Sınav (LGS) A kitapçığı",
+        "url": "https://cdn.eba.gov.tr/icerik/lgs/2022_sozel_bolum_a_kitapcigi_ve_cevap_anahtari.pdf",
+        "year": 2022
+      },
+      "sessions": [
+        {
+          "id": "lgs-2022-sozel",
+          "session": "sozel",
+          "durationMinutes": 75,
+          "pdf": "https://cdn.eba.gov.tr/icerik/lgs/2022_sozel_bolum_a_kitapcigi_ve_cevap_anahtari.pdf",
+          "parts": [
+            {
+              "subject": "turkce",
+              "key": "BDCADBCBADACBBCCADCB"
+            },
+            {
+              "subject": "inkilap",
+              "key": "ACDBCBACDD"
+            },
+            {
+              "subject": "din",
+              "key": "ACBADCBDAC"
+            },
+            {
+              "subject": "ingilizce",
+              "key": "DCABADBCBA"
+            }
+          ]
+        },
+        {
+          "id": "lgs-2022-sayisal",
+          "session": "sayisal",
+          "durationMinutes": 80,
+          "pdf": "https://cdn.eba.gov.tr/icerik/lgs/2022_sayisal_bolum_a_kitapcigi_ve_cevap_anahtari.pdf",
+          "parts": [
+            {
+              "subject": "matematik",
+              "key": "DABDCCABDACBDCBCDACB"
+            },
+            {
+              "subject": "fen",
+              "key": "DBCACBCDACDABBACBDAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lgs-2021",
+      "year": 2021,
+      "date": "2021-06-06",
+      "title": "2021 LGS",
+      "booklet": "A",
+      "status": "published",
+      "source": {
+        "type": "meb_cikmis",
+        "title": "2021 Merkezî Sınav (LGS) A kitapçığı",
+        "url": "https://cdn.eba.gov.tr/icerik/lgs/2021_SOZEL_BOLUM_A_.pdf",
+        "year": 2021
+      },
+      "sessions": [
+        {
+          "id": "lgs-2021-sozel",
+          "session": "sozel",
+          "durationMinutes": 75,
+          "pdf": "https://cdn.eba.gov.tr/icerik/lgs/2021_SOZEL_BOLUM_A_.pdf",
+          "parts": [
+            {
+              "subject": "turkce",
+              "key": "CDCABBDAADCABBDACADC"
+            },
+            {
+              "subject": "inkilap",
+              "key": "BDCADCBCAD"
+            },
+            {
+              "subject": "din",
+              "key": "BCBADCADBA"
+            },
+            {
+              "subject": "ingilizce",
+              "key": "CADBADADCB"
+            }
+          ]
+        },
+        {
+          "id": "lgs-2021-sayisal",
+          "session": "sayisal",
+          "durationMinutes": 80,
+          "pdf": "https://cdn.eba.gov.tr/icerik/lgs/2021_SAYISAL_BOLUM_A_.pdf",
+          "parts": [
+            {
+              "subject": "matematik",
+              "key": "BBDCABADDCCABCADBBAC"
+            },
+            {
+              "subject": "fen",
+              "key": "DABCBACDBBADCADBACCD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lgs-2020",
+      "year": 2020,
+      "date": "2020-06-20",
+      "title": "2020 LGS",
+      "booklet": "A",
+      "status": "published",
+      "source": {
+        "type": "meb_cikmis",
+        "title": "2020 Merkezî Sınav (LGS) A kitapçığı",
+        "url": "https://www.meb.gov.tr/meb_iys_dosyalar/2020_06/21195531_2020_sozel_bolum_a.pdf",
+        "year": 2020
+      },
+      "sessions": [
+        {
+          "id": "lgs-2020-sozel",
+          "session": "sozel",
+          "durationMinutes": 75,
+          "pdf": "https://www.meb.gov.tr/meb_iys_dosyalar/2020_06/21195531_2020_sozel_bolum_a.pdf",
+          "parts": [
+            {
+              "subject": "turkce",
+              "key": "BDCCAADBCDCACBABDACA"
+            },
+            {
+              "subject": "inkilap",
+              "key": "CDBAABDACC"
+            },
+            {
+              "subject": "din",
+              "key": "BDABCDACBD"
+            },
+            {
+              "subject": "ingilizce",
+              "key": "BCBDCABADC"
+            }
+          ]
+        },
+        {
+          "id": "lgs-2020-sayisal",
+          "session": "sayisal",
+          "durationMinutes": 80,
+          "pdf": "https://www.meb.gov.tr/meb_iys_dosyalar/2020_06/21195513_2020_sayisal_bolum_a.pdf",
+          "parts": [
+            {
+              "subject": "matematik",
+              "key": "DACDABCACBCBDBDBCBAD"
+            },
+            {
+              "subject": "fen",
+              "key": "DCACCDDBCABADCCBBDAB"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mebSamples": [
+    {
+      "id": "meb-ornek-2025-04",
+      "title": "Nisan 2025 Örnek Sorular",
+      "date": "2025-04",
+      "status": "published",
+      "source": {
+        "type": "meb_ornek",
+        "title": "MEB ÖDSGM Nisan 2025 örnek soruları",
+        "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/04/ornek/sozel.pdf"
+      },
+      "sessions": [
+        {
+          "id": "meb-ornek-2025-04-sozel",
+          "session": "sozel",
+          "durationMinutes": 38,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/04/ornek/sozel.pdf",
+          "video": "c6f0qY2ZZHA",
+          "parts": [
+            {
+              "subject": "turkce",
+              "key": "BCBBABCDBA"
+            },
+            {
+              "subject": "inkilap",
+              "key": "CDDBA"
+            },
+            {
+              "subject": "din",
+              "key": "ACBCD"
+            },
+            {
+              "subject": "ingilizce",
+              "key": "BABCD"
+            }
+          ]
+        },
+        {
+          "id": "meb-ornek-2025-04-sayisal",
+          "session": "sayisal",
+          "durationMinutes": 40,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2025/04/ornek/sayisall.pdf",
+          "parts": [
+            {
+              "subject": "matematik",
+              "key": "CABCBCDCAB"
+            },
+            {
+              "subject": "fen",
+              "key": "DABCBBACDC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meb-ornek-2024-02",
+      "title": "Şubat 2024 Örnek Sorular (Sayısal)",
+      "date": "2024-02",
+      "status": "published",
+      "source": {
+        "type": "meb_ornek",
+        "title": "MEB ÖDSGM Şubat 2024 örnek soruları",
+        "url": "https://cdn.eba.gov.tr/yardimcikaynaklar/2024/02/ornek/sayisal_1.pdf"
+      },
+      "sessions": [
+        {
+          "id": "meb-ornek-2024-02-sayisal",
+          "session": "sayisal",
+          "durationMinutes": 40,
+          "pdf": "https://cdn.eba.gov.tr/yardimcikaynaklar/2024/02/ornek/sayisal_1.pdf",
+          "parts": [
+            {
+              "subject": "matematik",
+              "key": "ACDBBCBCDA"
+            },
+            {
+              "subject": "fen",
+              "key": "ACCABDBADC"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

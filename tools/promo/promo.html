@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Puhu Rota tanıtım</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="/app/js/mascot.js"></script>
+<script src="/mux.js"></script>
+<script>
+"use strict";
+const C = document.getElementById("c"), X = C.getContext("2d"), W = 1920, H = 1080, DUR = 33;
+const Q = new URLSearchParams(location.search);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const pr = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const F = "'Segoe UI', system-ui, sans-serif", HAND = "'Segoe Print', 'Comic Sans MS', cursive";
+const AMBER = "#F5B83D", INK = "#FFFFFF", SOFT = "rgba(232,228,255,.78)", PURP = "#7C6CFF";
+
+// ---------- görseller ----------
+const IMG = {};
+function load(name, src) { return new Promise(r => { const i = new Image(); i.onload = () => { IMG[name] = i; r(); }; i.onerror = () => { console.log("yüklenemedi " + src); r(); }; i.src = src; }); }
+function owlSrc(mood) {
+  let s = Mascot.owl({ mood, color: "gece", acc: "yok" }).match(/<svg[\s\S]*<\/svg>/)[0];
+  s = s.replace(/<g class="lid">[\s\S]*?<\/g>/, "").replace(/var\(--owl-a\)/g, "#3730A3").replace(/var\(--owl-b\)/g, "#4F46E5")
+    .replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="620" ').replace(/ style="[^"]*"/, "");
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+}
+// telefon ekranını görüntülenecek boyuta bir kez küçült (her karede büyük resim çizmemek için)
+const PH = 860, PW = Math.round(PH * 1170 / 2532);
+const SCR = {};
+function prescale(name) {
+  const i = IMG[name]; if (!i) return;
+  let cv = document.createElement("canvas"), w = i.width, h = i.height, src = i;
+  while (w / 2 > PW) { // adım adım küçült: daha keskin
+    const c2 = document.createElement("canvas"); c2.width = Math.round(w / 2); c2.height = Math.round(h / 2);
+    const x2 = c2.getContext("2d"); x2.imageSmoothingQuality = "high"; x2.drawImage(src, 0, 0, c2.width, c2.height); src = c2; w = c2.width; h = c2.height;
+  }
+  cv.width = PW; cv.height = PH; const x = cv.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, PW, PH);
+  SCR[name] = cv;
+}
+
+// ---------- çizim yardımcıları ----------
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+// yıldızlar ve arka plan
+const STARS = Array.from({ length: 170 }, (_, i) => { const a = Math.sin(i * 91.7) * 43758.5; const b = Math.sin(i * 12.9) * 9381.3; return { x: (a - Math.floor(a)) * W, y: (b - Math.floor(b)) * H, r: .6 + ((i * 7) % 10) / 6, p: i * 1.37 }; });
+function bg(t, hue) {
+  const g = X.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#1D1A4A"); g.addColorStop(.55, "#120F33"); g.addColorStop(1, "#0A0920");
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // yumuşak ışık lekeleri
+  const blobs = [[.18 + .03 * Math.sin(t * .3), .25, 620, "rgba(124,108,255,.30)"], [.85, .8 + .03 * Math.cos(t * .25), 700, "rgba(245,184,61,.13)"], [.65, .1, 500, "rgba(219,39,119,.12)"]];
+  for (const [bx, by, r, c] of blobs) { const rg = X.createRadialGradient(bx * W, by * H, 0, bx * W, by * H, r); rg.addColorStop(0, c); rg.addColorStop(1, "rgba(0,0,0,0)"); X.fillStyle = rg; X.fillRect(0, 0, W, H); }
+  for (const s of STARS) { const a = .35 + .45 * Math.sin(t * 1.6 + s.p); X.fillStyle = "rgba(255,255,255," + a.toFixed(3) + ")"; X.beginPath(); X.arc((s.x + t * 6 * s.r) % W, s.y, s.r, 0, 7); X.fill(); }
+}
+function text(s, x, y, size, opt = {}) {
+  X.save();
+  X.font = (opt.w || 900) + " " + size + "px " + (opt.f || F);
+  X.textAlign = opt.al || "left"; X.textBaseline = opt.bl || "alphabetic";
+  X.globalAlpha *= opt.a == null ? 1 : opt.a;
+  if (opt.sh) { X.shadowColor = opt.sh; X.shadowBlur = opt.sb || 30; }
+  if (opt.ls) X.letterSpacing = opt.ls + "px";
+  X.fillStyle = opt.c || INK; X.fillText(s, x, y);
+  X.restore();
+}
+// satır satır yükselerek beliren başlık
+function headline(lines, x, y, size, t0, t, opt = {}) {
+  lines.forEach((ln, i) => {
+    const p = eo(pr(t, t0 + i * .14, t0 + i * .14 + .55));
+    X.save(); X.globalAlpha *= p; X.translate(0, (1 - p) * 40);
+    text(ln, x, y + i * size * 1.12, size, { c: (opt.hl === i ? AMBER : INK), al: opt.al });
+    X.restore();
+  });
+}
+function kicker(s, x, y, t0, t, al) {
+  const p = eo(pr(t, t0, t0 + .5));
+  X.save(); X.globalAlpha *= p;
+  X.font = "800 26px " + F; X.letterSpacing = "6px"; const w = X.measureText(s).width;
+  const bx = al === "center" ? x - w / 2 - 22 : x;
+  rr(bx, y - 34, (w + 44) * p, 50, 25); X.fillStyle = "rgba(245,184,61,.16)"; X.fill(); X.strokeStyle = "rgba(245,184,61,.55)"; X.lineWidth = 2; X.stroke();
+  X.fillStyle = AMBER; X.textAlign = "left"; X.fillText(s, bx + 22, y);
+  X.restore();
+}
+function sub(s, x, y, t0, t, al) { const p = eo(pr(t, t0, t0 + .6)); text(s, x, y + (1 - p) * 16, 34, { w: 500, c: SOFT, a: p, al }); }
+// telefon çerçevesi
+function phone(name, cx, cy, sc, rot, alpha = 1, glow = true) {
+  const img = SCR[name]; if (!img || alpha <= 0) return;
+  const w = PW * sc, h = PH * sc, b = 16 * sc;
+  X.save(); X.globalAlpha *= alpha; X.translate(cx, cy); X.rotate(rot);
+  if (glow) { X.shadowColor = "rgba(0,0,0,.55)"; X.shadowBlur = 70 * sc; X.shadowOffsetY = 30 * sc; }
+  rr(-w / 2 - b, -h / 2 - b, w + 2 * b, h + 2 * b, 64 * sc); X.fillStyle = "#0B0A18"; X.fill();
+  X.shadowColor = "transparent";
+  X.strokeStyle = "rgba(255,255,255,.18)"; X.lineWidth = 2.5 * sc; X.stroke();
+  X.save(); rr(-w / 2, -h / 2, w, h, 50 * sc); X.clip(); X.drawImage(img, -w / 2, -h / 2, w, h);
+  // cam parlaması
+  const gl = X.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); gl.addColorStop(0, "rgba(255,255,255,.10)"); gl.addColorStop(.35, "rgba(255,255,255,0)"); X.fillStyle = gl; X.fillRect(-w / 2, -h / 2, w, h);
+  X.restore();
+  // kamera deliği
+  X.fillStyle = "#05050C"; X.beginPath(); X.arc(0, -h / 2 + 22 * sc, 9 * sc, 0, 7); X.fill();
+  X.restore();
+}
+function owl(mood, cx, cy, size, rot = 0, a = 1) { const i = IMG["owl-" + mood]; if (!i) return; X.save(); X.globalAlpha *= a; X.translate(cx, cy); X.rotate(rot); X.drawImage(i, -size / 2, -size * 1.033 / 2, size, size * 1.033); X.restore(); }
+function bubble(s, x, y, w, t0, t, me) {
+  const p = back(pr(t, t0, t0 + .45)); if (p <= 0) return;
+  X.save(); X.translate(x, y); X.scale(p, p); X.globalAlpha *= clamp(p);
+  X.font = "600 31px " + F; const lines = s.split("\n"), lh = 42, h = lines.length * lh + 34;
+  X.shadowColor = "rgba(0,0,0,.35)"; X.shadowBlur = 30; X.shadowOffsetY = 10;
+  rr(me ? -w : 0, -h / 2, w, h, 30); X.fillStyle = me ? "#5146C9" : "#FBF8F2"; X.fill(); X.shadowColor = "transparent";
+  X.fillStyle = me ? "#fff" : "#221F3D"; X.textBaseline = "middle";
+  lines.forEach((l, i) => X.fillText(l, (me ? -w : 0) + 28, -h / 2 + 17 + lh / 2 + i * lh));
+  X.restore();
+}
+function chip(s, x, y, a, hot) {
+  X.save(); X.globalAlpha *= a; X.font = "700 30px " + F; const w = X.measureText(s).width + 56;
+  rr(x - w / 2, y - 30, w, 60, 30); X.fillStyle = hot ? "rgba(245,184,61,.95)" : "rgba(255,255,255,.10)"; X.fill();
+  X.strokeStyle = hot ? "transparent" : "rgba(255,255,255,.25)"; X.lineWidth = 2; X.stroke();
+  X.fillStyle = hot ? "#2B1B05" : "#fff"; X.textAlign = "center"; X.textBaseline = "middle"; X.fillText(s, x, y + 1); X.restore();
+  return w;
+}
+// sahne geçişi: içeri girerken ve çıkarken saydamlık
+function fadeIO(t, a, b, fi = .35, fo = .35) { return Math.min(pr(t, a, a + fi), 1 - pr(t, b - fo, b)); }
+
+// ---------- sahneler ----------
+const S = [0, 4.2, 7.4, 12.8, 17.6, 22.6, 27.2, DUR];
+function scene1(t) { // kanca: geri sayım
+  const a = fadeIO(t, 0, S[1], .5, .4);
+  X.save(); X.globalAlpha = a;
+  const n = t < 1.7 ? Math.round(lerp(365, 150, eio(pr(t, .2, 1.7)))) : 150 - Math.floor((t - 1.7) * 2.5);
+  const pop = 1 + .06 * Math.sin(pr(t, 1.7, 2) * Math.PI);
+  X.save(); X.translate(W / 2, 470); X.scale(pop, pop);
+  text(String(n), 0, 0, 300, { al: "center", c: AMBER, sh: "rgba(245,184,61,.5)", sb: 24 });
+  X.restore();
+  text("LGS'ye kalan gün", W / 2, 560, 54, { al: "center", w: 700, c: SOFT, a: eo(pr(t, .5, 1)) });
+  headline(["LGS yaklaşıyor."], W / 2, 720, 76, 1.9, t, { al: "center" });
+  headline(["Rotan hazır mı?"], W / 2, 820, 76, 2.6, t, { al: "center", hl: 0 });
+  // köşeden bakan baykuş
+  const op = eo(pr(t, 2.9, 3.5));
+  owl("think", 1650, 1080 - op * 210 + 40, 300, -.08, op);
+  X.restore();
+}
+function scene2(t) { // logo
+  const a = fadeIO(t, S[1], S[2], .2, .4); if (a <= 0) return;
+  X.save(); X.globalAlpha = a;
+  const p = back(pr(t, S[1], S[1] + .7));
+  // ışık halkaları
+  for (let k = 0; k < 3; k++) {
+    const q = pr(t, S[1] + k * .18, S[1] + 1.4 + k * .18);
+    X.strokeStyle = "rgba(245,184,61," + (.5 * (1 - q)).toFixed(3) + ")"; X.lineWidth = 6 * (1 - q) + 1;
+    X.beginPath(); X.arc(W / 2, 420, 120 + q * 520, 0, 7); X.stroke();
+  }
+  const rg = X.createRadialGradient(W / 2, 420, 0, W / 2, 420, 330); rg.addColorStop(0, "rgba(124,108,255,.45)"); rg.addColorStop(1, "rgba(124,108,255,0)"); X.fillStyle = rg; X.fillRect(0, 0, W, H);
+  owl("party", W / 2, 420 + Math.sin(t * 3) * 6, 360 * p);
+  const tp = eo(pr(t, S[1] + .45, S[1] + 1.1));
+  X.save(); X.globalAlpha *= tp; X.translate(0, (1 - tp) * 30);
+  text("Puhu Rota", W / 2, 770, 150, { al: "center", sh: "rgba(124,108,255,.8)", sb: 40 });
+  X.restore();
+  sub("LGS hazırlığında yol arkadaşın", W / 2, 850, S[1] + 1, t, "center");
+  X.restore();
+}
+function featureLeft(t, a, b, k, lines, s, hl) { // metin solda
+  kicker(k, 170, 330, a + .25, t);
+  headline(lines, 170, 450, 92, a + .4, t, { hl });
+  sub(s, 172, 450 + lines.length * 103 + 18, a + .9, t);
+}
+function scene3(t) { // tahtada anlatım
+  const a = fadeIO(t, S[2], S[3]); if (a <= 0) return;
+  X.save(); X.globalAlpha = a;
+  featureLeft(t, S[2], S[3], "PUHU ANLATIYOR", ["Konuyu tahtada", "yazarak anlatır"], "Sesli anlatım · kalemle yazı · adım adım çözüm", 1);
+  const p = eo(pr(t, S[2], S[2] + .8));
+  // yazma etkisi: ardışık ekranlar
+  const fr = ["solve1", "solve2", "solve3", "solve4", "solve5", "solve6", "solve7"];
+  const i = Math.min(fr.length - 1, Math.floor(pr(t, S[2] + .6, S[3] - .4) * fr.length));
+  phone(fr[i], lerp(2200, 1390, p), 545 + Math.sin(t * 1.2) * 8, 1, lerp(.12, -.04, p));
+  // ses dalgası
+  const vx = 172, vy = 780;
+  for (let j = 0; j < 9; j++) { const hgt = 14 + 40 * Math.abs(Math.sin(t * 7 + j * .9)) * p; rr(vx + j * 18, vy - hgt / 2, 9, hgt, 5); X.fillStyle = "rgba(245,184,61,.85)"; X.fill(); }
+  text("Puhu sesli anlatıyor", vx + 180, vy + 11, 28, { w: 700, c: SOFT, a: p });
+  X.restore();
+}
+function scene4(t) { // Puhu'ya Sor
+  const a = fadeIO(t, S[3], S[4]); if (a <= 0) return;
+  X.save(); X.globalAlpha = a;
+  const p = eo(pr(t, S[3], S[3] + .8));
+  phone("ask", lerp(-300, 470, p), 545 + Math.sin(t * 1.1) * 8, 1, lerp(-.12, .04, p));
+  kicker("PUHU'YA SOR", 900, 300, S[3] + .25, t);
+  headline(["Takıldığın an sor,", "adım adım öğren"], 900, 420, 88, S[3] + .4, t, { hl: 1 });
+  bubble("Üslü ifadelerde çarpma\nnasıl yapılır?", 1760, 680, 470, S[3] + 1.3, t, true);
+  bubble("Tabanlar aynıysa üsler toplanır:\n2³ · 2⁴ = 2⁷ = 128 🦉", 900, 830, 560, S[3] + 2.1, t, false);
+  X.restore();
+}
+function scene5(t) { // denemeler
+  const a = fadeIO(t, S[4], S[5]); if (a <= 0) return;
+  X.save(); X.globalAlpha = a;
+  featureLeft(t, S[4], S[5], "LGS FORMATINDA DENEMELER", ["Süreli çöz,", "netini anında gör"], "Sözel + sayısal oturum · yanlışlarını Puhu çözer", 1);
+  const p = eo(pr(t, S[4], S[4] + .8)), p2 = eo(pr(t, S[4] + 1.6, S[4] + 2.4));
+  phone("solve6", lerp(2300, 1600, p2), 560, .88, lerp(.2, .1, p2), p2);
+  const px = lerp(2200, 1290, p), py = 545 + Math.sin(t * 1.2) * 8;
+  phone("exam", px, py, 1, lerp(.12, -.05, p));
+  // doğru işareti (C şıkkı hizası)
+  const ck = back(pr(t, S[4] + 1.2, S[4] + 1.6));
+  if (ck > 0) {
+    X.save(); X.translate(px, py); X.rotate(lerp(.12, -.05, p)); X.translate(PW / 2 - 30, -PH / 2 + PH * 1235 / 2532); X.scale(ck, ck);
+    X.fillStyle = "#22A35A"; X.beginPath(); X.arc(0, 0, 38, 0, 7); X.fill();
+    X.strokeStyle = "#fff"; X.lineWidth = 9; X.lineCap = "round"; X.lineJoin = "round"; X.beginPath(); X.moveTo(-15, 1); X.lineTo(-4, 13); X.lineTo(17, -12); X.stroke();
+    X.restore();
+  }
+  // geri sayan süre
+  const sec = Math.max(0, 75 * 60 - 1 - Math.floor((t - S[4]) * 1));
+  const tm = Math.floor(sec / 3600) + ":" + String(Math.floor(sec / 60) % 60).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+  const tp = eo(pr(t, S[4] + .8, S[4] + 1.2));
+  X.save(); X.globalAlpha *= tp; rr(172, 840, 300, 74, 37); X.fillStyle = "rgba(255,255,255,.10)"; X.fill(); X.strokeStyle = "rgba(255,255,255,.25)"; X.lineWidth = 2; X.stroke(); X.restore();
+  text("⏱ " + tm, 322, 890, 38, { al: "center", w: 800, a: tp });
+  chip("90 soru", 600, 877, tp, true);
+  X.restore();
+}
+function scene6(t) { // gelişim
+  const a = fadeIO(t, S[5], S[6]); if (a <= 0) return;
+  X.save(); X.globalAlpha = a;
+  const p = eo(pr(t, S[5], S[5] + .8));
+  phone("rota", lerp(-300, 470, p), 545 + Math.sin(t * 1.1) * 8, 1, lerp(-.12, .04, p));
+  kicker("ROTAM", 900, 300, S[5] + .25, t);
+  headline(["Her gün biraz", "daha yakın"], 900, 420, 92, S[5] + .4, t, { hl: 1 });
+  // net grafiği kartı
+  const cp = eo(pr(t, S[5] + 1, S[5] + 1.5)); if (cp <= 0) { X.restore(); return; }
+  const cx = 900, cy = 610, cw = 820, ch = 330;
+  X.save(); X.globalAlpha *= cp; X.translate(0, (1 - cp) * 30);
+  rr(cx, cy, cw, ch, 32); X.fillStyle = "rgba(255,255,255,.08)"; X.fill(); X.strokeStyle = "rgba(255,255,255,.18)"; X.lineWidth = 2; X.stroke();
+  text("Deneme netleri", cx + 36, cy + 58, 30, { w: 800 });
+  text("hedef 75", cx + cw - 36, cy + 58, 26, { w: 700, c: AMBER, al: "right" });
+  const nets = [52.33, 58.67, 61, 66.33, 71.67], gx = cx + 60, gy = cy + 100, gw = cw - 120, gh = ch - 150;
+  const yv = v => gy + gh - (v - 45) / (80 - 45) * gh, xv = i => gx + i * gw / (nets.length - 1);
+  X.setLineDash([10, 10]); X.strokeStyle = "rgba(245,184,61,.6)"; X.lineWidth = 2; X.beginPath(); X.moveTo(gx, yv(75)); X.lineTo(gx + gw, yv(75)); X.stroke(); X.setLineDash([]);
+  const lp = pr(t, S[5] + 1.3, S[5] + 3.2) * (nets.length - 1);
+  X.strokeStyle = PURP; X.lineWidth = 7; X.lineCap = "round"; X.lineJoin = "round"; X.beginPath();
+  for (let i = 0; i <= Math.floor(lp); i++) { i ? X.lineTo(xv(i), yv(nets[i])) : X.moveTo(xv(0), yv(nets[0])); }
+  const fi = Math.floor(lp), fr = lp - fi; let ex = xv(fi), ey = yv(nets[fi]);
+  if (fi < nets.length - 1) { ex = lerp(xv(fi), xv(fi + 1), fr); ey = lerp(yv(nets[fi]), yv(nets[fi + 1]), fr); X.lineTo(ex, ey); }
+  X.stroke();
+  for (let i = 0; i <= fi; i++) { X.fillStyle = "#fff"; X.beginPath(); X.arc(xv(i), yv(nets[i]), 9, 0, 7); X.fill(); }
+  X.fillStyle = AMBER; X.beginPath(); X.arc(ex, ey, 12 + 3 * Math.sin(t * 8), 0, 7); X.fill();
+  const shown = fi < nets.length - 1 ? lerp(nets[fi], nets[fi + 1], fr) : nets[fi];
+  text(shown.toFixed(2) + " net", ex, ey - 28, 30, { al: "center", w: 900 });
+  X.restore();
+  X.restore();
+}
+function scene7(t) { // final
+  const a = pr(t, S[6], S[6] + .4) * (1 - pr(t, DUR - .6, DUR)); if (a <= 0) return;
+  X.save(); X.globalAlpha = a;
+  const p = eo(pr(t, S[6], S[6] + 1));
+  const lift = 1 - eo(pr(t, S[6] + 2.2, S[6] + 3));
+  const ph = [["home", -1], ["solve6", 0], ["exams", 1]];
+  for (const [n, k] of ph) {
+    const cx = W / 2 + k * 470 * p, cy = lerp(1400, 600, p) + Math.abs(k) * 60 + (1 - lift) * 120;
+    phone(n, cx, cy, k ? .78 : .9, k * .1 * p, k ? .9 * lift + .25 : lift * .75 + .25);
+  }
+  // koyulaşma ve kapanış
+  const q = eo(pr(t, S[6] + 2.2, S[6] + 3));
+  X.fillStyle = "rgba(10,9,32," + (.78 * q).toFixed(3) + ")"; X.fillRect(0, 0, W, H);
+  if (q > 0) {
+    owl("cheer", W / 2, 330 + Math.sin(t * 3) * 6, 270 * back(q));
+    headline(["Rotanı bugün çiz."], W / 2, 600, 104, S[6] + 2.6, t, { al: "center" });
+    text("Puhu Rota · LGS", W / 2, 690, 46, { al: "center", w: 800, c: AMBER, a: eo(pr(t, S[6] + 3, S[6] + 3.5)) });
+    const cs = ["Konu anlatımları", "Puhu'ya Sor", "LGS denemeleri", "Etkinlikler"];
+    let tot = 0; X.font = "700 30px " + F; const ws = cs.map(c => X.measureText(c).width + 56); tot = ws.reduce((x, y) => x + y, 0) + 24 * (cs.length - 1);
+    let x0 = W / 2 - tot / 2;
+    cs.forEach((c, i) => { const cp = eo(pr(t, S[6] + 3.3 + i * .15, S[6] + 3.7 + i * .15)); chip(c, x0 + ws[i] / 2, 800 + (1 - cp) * 20, cp); x0 += ws[i] + 24; });
+    const dp = back(pr(t, S[6] + 4, S[6] + 4.4));
+    if (dp > 0) { X.save(); X.translate(W / 2, 915); X.scale(dp, dp); chip("Ücretsiz indir", 0, 0, 1, true); X.restore(); }
+    text("Görüntüler uygulamadan, örnek bir öğrenci profiliyle alınmıştır.", W / 2, 1040, 22, { al: "center", w: 500, c: "rgba(255,255,255,.45)", a: q });
+  }
+  X.restore();
+}
+function frame(t) {
+  X.globalAlpha = 1; bg(t);
+  if (t < S[1]) scene1(t);
+  scene2(t); scene3(t); scene4(t); scene5(t); scene6(t); scene7(t);
+  // ince ilerleme çizgisi yok; köşe logosu (sahne 3-6)
+  const la = Math.min(pr(t, S[2] + .4, S[2] + 1), 1 - pr(t, S[6], S[6] + .4));
+  if (la > 0) { owl("happy", W / 2 - 100, 78, 64, 0, la); text("Puhu Rota", W / 2 - 58, 92, 32, { a: la * .9, w: 900 }); }
+}
+
+// ---------- müzik (cihazda üretilir; telif yok) ----------
+async function music() {
+  const SR = 48000, ac = new OfflineAudioContext(2, SR * (DUR + .5), SR), out = ac.createDynamicsCompressor();
+  out.threshold.value = -14; out.ratio.value = 4; const mg = ac.createGain(); mg.gain.value = .62; out.connect(mg); mg.connect(ac.destination);
+  const master = ac.createGain(); master.connect(out);
+  master.gain.setValueAtTime(1, 0); master.gain.setValueAtTime(1, DUR - 2.2); master.gain.linearRampToValueAtTime(0, DUR);
+  const BPM = 120, B = 60 / BPM, f = n => 440 * Math.pow(2, (n - 69) / 12);
+  const CH = [[60, 64, 67, 72], [55, 59, 62, 67], [57, 60, 64, 69], [53, 57, 60, 65]]; // C G Am F
+  const BASS = [36, 31, 33, 29];
+  function note(type, freq, t, d, v, dest, att = .01, filt) {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + att); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+    let n = o; if (filt) { const bq = ac.createBiquadFilter(); bq.type = "lowpass"; bq.frequency.value = filt; o.connect(bq); n = bq; }
+    n.connect(g); g.connect(dest || master); o.start(t); o.stop(t + d + .05);
+  }
+  const noiseBuf = ac.createBuffer(1, SR, SR); { const d = noiseBuf.getChannelData(0); for (let i = 0; i < SR; i++) d[i] = Math.random() * 2 - 1; }
+  function noise(t, d, v, type, freq, sweepTo) {
+    const s = ac.createBufferSource(), bq = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noiseBuf; s.loop = true;
+    bq.type = type; bq.frequency.setValueAtTime(freq, t); if (sweepTo) bq.frequency.exponentialRampToValueAtTime(sweepTo, t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + Math.min(.01, d / 3) + (sweepTo ? d * .6 : 0)); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+    s.connect(bq); bq.connect(g); g.connect(master); s.start(t); s.stop(t + d + .05);
+  }
+  function kick(t, v = .9) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .18); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g); g.connect(master); o.start(t); o.stop(t + .4); }
+  // yankı
+  const dl = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain(); dl.delayTime.value = B * .75; fb.gain.value = .32; wet.gain.value = .35; dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(master);
+  const bars = Math.ceil(DUR / (4 * B));
+  for (let bar = 0; bar < bars; bar++) {
+    const t0 = bar * 4 * B, ch = CH[bar % 4];
+    // ped
+    for (const n of ch.slice(0, 3)) note("sawtooth", f(n), t0, 4 * B + .3, .035, null, .6, 1400);
+    const drums = t0 >= S[1] - .01, full = t0 >= S[2] - .01, end = t0 >= DUR - 2;
+    if (drums && !end) note("triangle", f(BASS[bar % 4]), t0, 4 * B, .32, null, .01, 600), note("triangle", f(BASS[bar % 4]), t0 + 2.5 * B, 1.5 * B, .22, null, .01, 600);
+    for (let s = 0; s < 8; s++) {
+      const t = t0 + s * B / 2; if (t > DUR - 1.6) break;
+      // arpej (girişte yumuşak, sonra tam)
+      const n = ch[[0, 1, 2, 3, 2, 1, 2, 3][s]] + 12;
+      note("square", f(n), t, .22, t < S[1] ? .018 : .03, null, .005, 3200);
+      note("square", f(n), t, .22, t < S[1] ? .01 : .016, dl, .005, 2600);
+      if (drums) { if (s % 2 === 0) kick(t, full ? .85 : .6); noise(t + B / 4, .05, full ? .07 : .04, "highpass", 8000); }
+      if (full && (s === 2 || s === 6)) noise(t, .16, .18, "bandpass", 1800);
+    }
+  }
+  // geçiş efektleri: hışırtı ve vurgu
+  [S[2], S[3], S[4], S[5], S[6]].forEach(t => noise(t - .45, .6, .12, "bandpass", 500, 6000));
+  noise(S[1] - 1.6, 1.6, .16, "bandpass", 300, 9000); // logodan önce yükselen ses
+  kick(S[1], 1); note("sine", 55, S[1], 1.6, .5); noise(S[1], .9, .2, "lowpass", 3000);
+  kick(S[6] + 2.2, 1); note("sine", 65.4, S[6] + 2.2, 2, .45);
+  [72, 76, 79, 84].forEach((n, i) => note("triangle", f(n), S[6] + 2.25 + i * .09, 1.4, .09)); // kapanış çanı
+  return ac.startRendering();
+}
+
+// ---------- çalıştırma ----------
+async function setup() {
+  const names = ["home", "rota", "exam", "exams", "ask", "solve1", "solve2", "solve3", "solve4", "solve5", "solve6", "solve7"];
+  await Promise.all(names.map(n => load(n, "/shots/" + n + ".png")).concat(["happy", "think", "cheer", "party"].map(m => load("owl-" + m, owlSrc(m)))));
+  names.forEach(prescale);
+}
+async function record() {
+  const buf = await music();
+  const ac = new AudioContext({ sampleRate: 48000 }), dest = ac.createMediaStreamDestination();
+  const src = ac.createBufferSource(); src.buffer = buf; src.connect(dest);
+  const vs = C.captureStream(30); const stream = new MediaStream([...vs.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const types = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"];
+  const type = types.find(x => MediaRecorder.isTypeSupported(x)); console.log("biçim " + type);
+  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 14e6, audioBitsPerSecond: 192000 });
+  const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data);
+  await ac.resume(); while (ac.state !== "running") await new Promise(r => setTimeout(r, 50));
+  const c0 = ac.currentTime; while (ac.currentTime - c0 < .2) await new Promise(r => setTimeout(r, 20));
+  for (let i = 0; i < 20; i++) { frame(0); await new Promise(r => requestAnimationFrame(r)); } // ısınma
+  rec.start(1000); const st = ac.currentTime + .1; src.start(st);
+  let frames = 0; const fps = new Array(DUR + 1).fill(0);
+  await new Promise(done => {
+    (function loop() {
+      const t = ac.currentTime - st;
+      if (t >= 0) { frame(Math.min(t, DUR)); frames++; fps[Math.min(DUR, Math.floor(t))]++; } else frame(0);
+      if (t < DUR + .2) requestAnimationFrame(loop); else done();
+    })();
+  });
+  await new Promise(r => { rec.onstop = r; rec.stop(); });
+  console.log("kare " + frames + " | saniyede: " + fps.join(","));
+  const blob = new Blob(parts, { type });
+  const ext = type.includes("mp4") ? "mp4" : "webm";
+  await fetch("/save?name=puhu-rota-tanitim." + ext, { method: "POST", body: blob });
+  window.DONE = ext + " " + blob.size;
+}
+async function saveMusic() { // ayrıca WAV (kontrol için)
+  const b = await music(), n = b.length, ch = 2, d = new DataView(new ArrayBuffer(44 + n * 4));
+  const ws = (o, s) => [...s].forEach((c, i) => d.setUint8(o + i, c.charCodeAt(0)));
+  ws(0, "RIFF"); d.setUint32(4, 36 + n * 4, true); ws(8, "WAVE"); ws(12, "fmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, ch, true); d.setUint32(24, 48000, true); d.setUint32(28, 48000 * 4, true); d.setUint16(32, 4, true); d.setUint16(34, 16, true); ws(36, "data"); d.setUint32(40, n * 4, true);
+  const L = b.getChannelData(0), R = b.getChannelData(1); for (let i = 0; i < n; i++) { d.setInt16(44 + i * 4, clamp(L[i], -1, 1) * 32767, true); d.setInt16(46 + i * 4, clamp(R[i], -1, 1) * 32767, true); }
+  let peak = 0; for (let i = 0; i < n; i += 7) peak = Math.max(peak, Math.abs(L[i])); console.log("tepe " + peak.toFixed(3));
+  await fetch("/save?name=muzik.wav", { method: "POST", body: d.buffer });
+}
+// Kare kare kodlama (WebCodecs): zamanlama kesin, kare düşmez
+async function encode() {
+  const FPS = 30, N = Math.round(DUR * FPS), vs = [], as = []; let vdesc = null, adesc = null, err = null;
+  const ve = new VideoEncoder({ output: (ch, md) => { const d = new Uint8Array(ch.byteLength); ch.copyTo(d); vs.push({ data: d, key: ch.type === "key" }); if (md && md.decoderConfig && md.decoderConfig.description) vdesc = new Uint8Array(md.decoderConfig.description); }, error: e => err = e });
+  ve.configure({ codec: "avc1.42e028", width: W, height: H, bitrate: 12e6, framerate: FPS, hardwareAcceleration: "prefer-software", avc: { format: "avc" }, latencyMode: "quality" });
+  const buf = await music();
+  const ae = new AudioEncoder({ output: (ch, md) => { const d = new Uint8Array(ch.byteLength); ch.copyTo(d); as.push({ data: d }); if (md && md.decoderConfig && md.decoderConfig.description) adesc = new Uint8Array(md.decoderConfig.description); }, error: e => err = e });
+  ae.configure({ codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 });
+  const L = buf.getChannelData(0), R = buf.getChannelData(1), total = Math.min(L.length, Math.round(DUR * 48000)), CH = 4800;
+  for (let o = 0; o < total; o += CH) {
+    const n = Math.min(CH, total - o), data = new Float32Array(n * 2); data.set(L.subarray(o, o + n), 0); data.set(R.subarray(o, o + n), n);
+    const ad = new AudioData({ format: "f32-planar", sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(o / 48000 * 1e6), data }); ae.encode(ad); ad.close();
+  }
+  await ae.flush();
+  for (let i = 0; i < N; i++) {
+    frame(i / FPS);
+    const vf = new VideoFrame(C, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+    ve.encode(vf, { keyFrame: i % 60 === 0 }); vf.close();
+    while (ve.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 5));
+    if (err) throw err;
+  }
+  await ve.flush();
+  console.log("video " + vs.length + " kare, ses " + as.length + " çerçeve, avcC " + (vdesc && vdesc.length) + ", asc " + (adesc && Array.from(adesc)));
+  const blob = muxMP4({ w: W, h: H, ts: FPS * 1000, delta: 1000, desc: vdesc, samples: vs }, { rate: 48000, ch: 2, desc: adesc, samples: as });
+  await fetch("/save?name=puhu-rota-tanitim.mp4", { method: "POST", body: blob });
+  window.DONE = "mp4 " + blob.size;
+}
+(async () => {
+  await setup();
+  if (Q.has("enc")) { try { await encode(); } catch (e) { console.log("HATA " + e); window.DONE = "hata"; } return; }
+  if (Q.has("still")) { frame(+Q.get("still")); window.DONE = "still"; return; }
+  if (Q.has("music")) { await saveMusic(); window.DONE = "music"; return; }
+  if (Q.has("rec")) await record();
+})();
+</script></body></html>

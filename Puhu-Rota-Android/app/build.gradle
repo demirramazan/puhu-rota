@@ -1,0 +1,89 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Play Store yükleme anahtarı: Puhu-Rota-Android/keystore.properties dosyasından okunur (git'e girmez).
+// Puhu (5. sınıf) uygulamasının anahtarı KULLANILMAZ; bu uygulama için yeni bir anahtar oluşturun.
+def keyProps = new Properties()
+def keyFile = rootProject.file('keystore.properties')
+if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+
+// Web uygulamasının tek kaynağı proje kökündeki www klasörüdür; derlemede uygulamanın içine kopyalanır.
+def wwwSrc = rootProject.file('../www')
+def genAssets = layout.buildDirectory.dir('generated-assets').get().asFile
+def minAssets = layout.buildDirectory.dir('minified-assets').get().asFile
+def toolsDir = rootProject.file('../tools')
+
+android {
+    namespace 'com.puhu.rota'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.puhu.rota'
+        minSdk 26
+        targetSdk 36
+        // Play Store'a her yeni yüklemede versionCode bir artırılmalıdır.
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile rootProject.file(keyProps['storeFile'])
+                storePassword keyProps['storePassword']
+                keyAlias keyProps['keyAlias']
+                keyPassword keyProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable false
+            if (keyFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main { assets.srcDirs += [genAssets] }
+        // Sürüm paketinde web kodunun küçültülmüş hâli kullanılır; aynı adlı dosyalar main'dekileri ezer.
+        release { assets.srcDirs += [minAssets] }
+    }
+}
+
+dependencies {
+    // Google Play uygulama içi güncelleme
+    implementation 'com.google.android.play:app-update:2.1.0'
+    // Google Play Billing: Puhu Rota Plus (tek seferlik ürün "rota_plus")
+    implementation 'com.android.billingclient:billing:8.0.0'
+}
+
+// www → build/generated-assets/www
+tasks.register('syncWww', Sync) {
+    from wwwSrc
+    into new File(genAssets, 'www')
+}
+tasks.named('preBuild') { dependsOn 'syncWww' }
+
+// ---------- Yayın araçları (tools/ klasörü; bir kez "cd tools; npm install" gerekir) ----------
+// 1) Yayın öncesi kişisel bilgi / gizli anahtar taraması: sorun bulursa derleme durur
+tasks.register('releaseCheck', Exec) {
+    workingDir toolsDir
+    commandLine 'node', 'release-check.js'
+}
+// 2) Web kodunu küçült
+tasks.register('minifyWww', Exec) {
+    dependsOn 'releaseCheck'
+    inputs.dir wwwSrc
+    outputs.dir new File(minAssets, 'www')
+    workingDir toolsDir
+    commandLine 'node', 'minify-www.js', wwwSrc.absolutePath, new File(minAssets, 'www').absolutePath
+}
+tasks.matching { it.name in ['preReleaseBuild', 'mergeReleaseAssets', 'generateReleaseLintVitalReportModel', 'lintVitalAnalyzeRelease'] }.configureEach { dependsOn 'minifyWww' }

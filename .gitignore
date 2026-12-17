@@ -1,0 +1,30 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# iOS / Xcode
+xcuserdata/
+DerivedData/
+*.xcworkspace/xcuserdata/
+.DS_Store
+
+# Yerel araç ayarları ve paketler
+.claude/
+*.zip
+
+# Play Store imza anahtarı (asla paylaşmayın)
+keystore.properties
+*.jks
+*.keystore
+*.aab
+tools/node_modules/
+
+# Derlenmiş paketler
+*.apk
+*.aab

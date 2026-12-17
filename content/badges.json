@@ -1,0 +1,167 @@
+[
+  {
+    "id": "ilk-adim",
+    "title": "İlk Adım",
+    "description": "İlk sorunu çözdün. Rota başladı.",
+    "icon": "👣",
+    "condition": {
+      "type": "questions",
+      "value": 1
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "100-soru",
+    "title": "Yüzlük",
+    "description": "100 soru çözdün.",
+    "icon": "💯",
+    "condition": {
+      "type": "questions",
+      "value": 100
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "500-soru",
+    "title": "Soru Avcısı",
+    "description": "500 soru çözdün.",
+    "icon": "🎯",
+    "condition": {
+      "type": "questions",
+      "value": 500
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "3-gun-seri",
+    "title": "Isınma Turu",
+    "description": "3 gün üst üste çalıştın.",
+    "icon": "🔥",
+    "condition": {
+      "type": "streak",
+      "value": 3
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "7-gun-seri",
+    "title": "7 Gün Üst Üste",
+    "description": "Bir hafta boyunca her gün çalıştın.",
+    "icon": "📅",
+    "condition": {
+      "type": "streak",
+      "value": 7
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "30-gun-seri",
+    "title": "Alışkanlık Ustası",
+    "description": "30 gün üst üste çalıştın.",
+    "icon": "🏔️",
+    "condition": {
+      "type": "streak",
+      "value": 30
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "ilk-deneme",
+    "title": "İlk Deneme",
+    "description": "İlk tam LGS denemeni bitirdin.",
+    "icon": "📝",
+    "condition": {
+      "type": "exams",
+      "value": 1
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "5-deneme",
+    "title": "Prova Ustası",
+    "description": "5 tam deneme bitirdin.",
+    "icon": "🏁",
+    "condition": {
+      "type": "exams",
+      "value": 5
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "net-60",
+    "title": "60 Net",
+    "description": "Bir denemede 60 neti geçtin.",
+    "icon": "🚀",
+    "condition": {
+      "type": "examNet",
+      "value": 60
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "yanlis-avcisi",
+    "title": "Yanlış Avcısı",
+    "description": "Yanlış defterinden 20 soruyu düzelttin.",
+    "icon": "🧹",
+    "condition": {
+      "type": "wrongFixed",
+      "value": 20
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "kitap-kurdu",
+    "title": "Konu Kaşifi",
+    "description": "10 konu anlatımını okudun.",
+    "icon": "📚",
+    "condition": {
+      "type": "read",
+      "value": 10
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "etkinlik-10",
+    "title": "Aktif Öğrenci",
+    "description": "10 etkinlik tamamladın.",
+    "icon": "⚡",
+    "condition": {
+      "type": "games",
+      "value": 10
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "konu-ustasi",
+    "title": "Konu Ustası",
+    "description": "5 konuda 'güçlü' seviyeye ulaştın.",
+    "icon": "🏅",
+    "condition": {
+      "type": "topicsMastered",
+      "value": 5
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "seviye-5",
+    "title": "Odaklı",
+    "description": "5. seviyeye ulaştın.",
+    "icon": "🦉",
+    "condition": {
+      "type": "level",
+      "value": 5
+    },
+    "lottieFile": null
+  },
+  {
+    "id": "seviye-10",
+    "title": "Efsane",
+    "description": "10. seviyeye ulaştın.",
+    "icon": "👑",
+    "condition": {
+      "type": "level",
+      "value": 10
+    },
+    "lottieFile": null
+  }
+]

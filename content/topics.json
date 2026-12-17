@@ -1,0 +1,2851 @@
+[
+  {
+    "id": "mat-8-carpanlar-katlar",
+    "subject": "matematik",
+    "unit": "Çarpanlar ve Katlar",
+    "title": "Çarpanlar, EBOB ve EKOK",
+    "outcomeCodes": [
+      "M.8.1.1.1",
+      "M.8.1.1.2",
+      "M.8.1.1.3"
+    ],
+    "colorKey": "math",
+    "summary": "Asal çarpanlara ayırma, EBOB-EKOK ve aralarında asal sayılar.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Bir doğal sayıyı kalansız bölen doğal sayılara o sayının **çarpanları (bölenleri)** denir. 12'nin çarpanları: 1, 2, 3, 4, 6 ve 12."
+      },
+      {
+        "type": "text",
+        "body": "1'den ve kendisinden başka çarpanı olmayan, 1'den büyük doğal sayılara **asal sayı** denir: 2, 3, 5, 7, 11, 13... 2, tek çift asal sayıdır. 1 asal değildir."
+      },
+      {
+        "type": "example",
+        "body": "Asal çarpanlara ayırma:\n72 = 2 · 36 = 2 · 2 · 18 = 2 · 2 · 2 · 9\n72 = 2^3 · 3^2"
+      },
+      {
+        "type": "text",
+        "body": "**EBOB** (en büyük ortak bölen): iki sayıyı birlikte bölen en büyük sayıdır. **EKOK** (en küçük ortak kat): iki sayının ortak katlarının en küçüğüdür."
+      },
+      {
+        "type": "example",
+        "body": "12 = 2^2 · 3 ve 18 = 2 · 3^2\nEBOB: ortak asal çarpanların en küçük üslüleri → 2 · 3 = 6\nEKOK: bütün asal çarpanların en büyük üslüleri → 2^2 · 3^2 = 36"
+      },
+      {
+        "type": "tip",
+        "body": "İki doğal sayının çarpımı, EBOB'ları ile EKOK'larının çarpımına eşittir: 12 · 18 = 216 = 6 · 36."
+      },
+      {
+        "type": "text",
+        "body": "EBOB'u 1 olan sayılara **aralarında asal** sayılar denir. 8 ve 15 asal değildir ama aralarında asaldır."
+      },
+      {
+        "type": "tip",
+        "body": "Problemlerde 'eş parçalara ayırma, en büyük' ifadeleri EBOB'u; 'yeniden birlikte, en az kaç gün sonra' ifadeleri EKOK'u işaret eder."
+      },
+      {
+        "type": "text",
+        "body": "Bir sayının çarpan sayısı tek ise o sayı **tam karedir**. 36'nın çarpanları 1, 2, 3, 4, 6, 9, 12, 18, 36 (9 tane)."
+      },
+      {
+        "type": "video",
+        "youtubeId": "bu8u-kiNH7s",
+        "title": "EBOB EKOK · Aralarında Asal Sayılar",
+        "channel": "Partikül Matematik",
+        "views": "456 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "JtnQ00Hqkgc",
+        "title": "EBOB - EKOK ve Aralarında Asal Sayılar",
+        "channel": "tonguç 8. Sınıf",
+        "views": "444 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "Sa8DryG1a2I",
+        "title": "Çarpanlar Katlar · EBOB EKOK Beceri Temelli Soru Çözümü",
+        "channel": "Partikül Matematik",
+        "views": "179 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "pze8ipJotfA",
+        "title": "EBOB - EKOK Soru Çözümü · LGS Ustası",
+        "channel": "tonguç 8. Sınıf",
+        "views": "111 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "ebob",
+      "ekok",
+      "asal",
+      "çarpan",
+      "bölen",
+      "kat"
+    ]
+  },
+  {
+    "id": "mat-8-ustlu-ifadeler",
+    "subject": "matematik",
+    "unit": "Üslü İfadeler",
+    "title": "Üslü İfadeler",
+    "outcomeCodes": [
+      "M.8.1.2.1",
+      "M.8.1.2.2",
+      "M.8.1.2.3",
+      "M.8.1.2.4",
+      "M.8.1.2.5"
+    ],
+    "colorKey": "math",
+    "summary": "Tam sayıların kuvvetleri, negatif üs, üslü işlemler ve bilimsel gösterim.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "a^n ifadesi a sayısının n kez kendisiyle çarpımıdır. a'ya **taban**, n'ye **üs** denir: 2^4 = 2 · 2 · 2 · 2 = 16."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Sıfırdan farklı her sayının sıfırıncı kuvveti 1'dir: 7^0 = 1",
+          "Her sayının birinci kuvveti kendisidir: 9^1 = 9",
+          "Negatif bir sayının çift kuvveti pozitif, tek kuvveti negatiftir: (−2)^4 = 16, (−2)^3 = −8",
+          "−2^4 ile (−2)^4 aynı değildir: −2^4 = −16"
+        ]
+      },
+      {
+        "type": "text",
+        "body": "**Negatif üs**: a^(−n) = 1 / a^n. Örneğin 2^(−3) = 1/8 ve 10^(−2) = 0,01."
+      },
+      {
+        "type": "example",
+        "body": "Tabanlar aynı, çarpma: 3^4 · 3^2 = 3^6 (üsler toplanır)\nTabanlar aynı, bölme: 5^7 ÷ 5^3 = 5^4 (üsler çıkarılır)\nÜssün üssü: (2^3)^2 = 2^6 (üsler çarpılır)\nÜsler aynı: 2^5 · 5^5 = 10^5 (tabanlar çarpılır)"
+      },
+      {
+        "type": "text",
+        "body": "**Bilimsel gösterim**: Bir sayı a × 10^n biçiminde yazılır ve 1 ≤ a < 10 olmalıdır. 4 500 000 = 4,5 × 10^6 ve 0,00032 = 3,2 × 10^(−4)."
+      },
+      {
+        "type": "tip",
+        "body": "Farklı tabanları aynı tabana çevir: 4 = 2^2, 8 = 2^3, 9 = 3^2, 27 = 3^3. Böylece 4^3 · 8^2 = 2^6 · 2^6 = 2^12 olur."
+      },
+      {
+        "type": "text",
+        "body": "Ondalık gösterimdeki sayılar 10'un kuvvetleriyle çözümlenebilir: 3,07 = 3 × 10^0 + 7 × 10^(−2)."
+      },
+      {
+        "type": "video",
+        "youtubeId": "DC2bryExC6Y",
+        "title": "Üslü İfadeler · Konu Özeti",
+        "channel": "tonguç 8. Sınıf",
+        "views": "480 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "h5EYcn2JxVY",
+        "title": "Üslü İfadeler",
+        "channel": "Partikül Matematik",
+        "views": "353 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "BpwIj0qBlMQ",
+        "title": "Üslü İfadeler · Tüm Soru Tipleri",
+        "channel": "Partikül Matematik",
+        "views": "173 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "9mY87jnMD4I",
+        "title": "Üslü İfadeler · Tüm Soru Tipleri (TST 2)",
+        "channel": "Partikül Matematik",
+        "views": "121 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "üs",
+      "üslü",
+      "kuvvet",
+      "taban",
+      "bilimsel gösterim",
+      "negatif üs",
+      "üzeri"
+    ]
+  },
+  {
+    "id": "mat-8-karekoklu",
+    "subject": "matematik",
+    "unit": "Kareköklü İfadeler",
+    "title": "Kareköklü İfadeler",
+    "outcomeCodes": [
+      "M.8.1.3.1",
+      "M.8.1.3.2",
+      "M.8.1.3.3",
+      "M.8.1.3.4",
+      "M.8.1.3.5"
+    ],
+    "colorKey": "math",
+    "summary": "Tam kareler, karekök tahmini, a√b biçimi, kareköklü işlemler ve gerçek sayılar.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Bir doğal sayının karesi alınarak elde edilen sayılara **tam kare** denir: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225..."
+      },
+      {
+        "type": "text",
+        "body": "√a, karesi a olan negatif olmayan sayıdır. √49 = 7 çünkü 7^2 = 49."
+      },
+      {
+        "type": "text",
+        "body": "Tam kare olmayan bir sayının karekökü iki ardışık doğal sayı arasındadır: 36 < 40 < 49 olduğundan 6 < √40 < 7. 40, 36'ya daha yakın olduğu için √40 de 6'ya daha yakındır."
+      },
+      {
+        "type": "example",
+        "body": "a√b biçimine getirme: √72 = √(36 · 2) = 6√2\nKatsayıyı kök içine alma: 3√5 = √(9 · 5) = √45"
+      },
+      {
+        "type": "example",
+        "body": "Toplama-çıkarma (kök içleri aynı olmalı): 3√2 + 5√2 = 8√2\nÇarpma: √3 · √12 = √36 = 6\nBölme: √50 ÷ √2 = √25 = 5"
+      },
+      {
+        "type": "tip",
+        "body": "√2 ≈ 1,41 ve √3 ≈ 1,73 değerlerini bilmek tahmin sorularında işini hızlandırır."
+      },
+      {
+        "type": "text",
+        "body": "İki tam sayının oranı biçiminde yazılamayan sayılara **irrasyonel sayı** denir: √2, √5, π. Rasyonel ve irrasyonel sayıların tamamı **gerçek sayılar** kümesini oluşturur."
+      },
+      {
+        "type": "video",
+        "youtubeId": "Vt13PBZCBYg",
+        "title": "Kareköklü İfadeler · Tam Kare Sayılar ve Yaklaşık Değer",
+        "channel": "Partikül Matematik",
+        "views": "213 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "UKEVc8bvXgE",
+        "title": "Kareköklü İfadeler · Full Tekrar",
+        "channel": "Derslike",
+        "views": "171 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "msAxmct1f8g",
+        "title": "Kareköklü İfadeler · Tüm Soru Tipleri",
+        "channel": "Partikül Matematik",
+        "views": "166 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "GKaSmn_dlW0",
+        "title": "20 Soruda Kareköklü İfadeler",
+        "channel": "Çopur Hoca",
+        "views": "17 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "karekök",
+      "kök",
+      "tam kare",
+      "irrasyonel",
+      "gerçek sayı",
+      "√"
+    ]
+  },
+  {
+    "id": "mat-8-veri-analizi",
+    "subject": "matematik",
+    "unit": "Veri Analizi",
+    "title": "Veri Analizi ve Grafikler",
+    "outcomeCodes": [
+      "M.8.4.1.1",
+      "M.8.4.1.2"
+    ],
+    "colorKey": "math",
+    "summary": "Sütun, çizgi ve daire grafiği; uygun grafiği seçme ve yorumlama.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Veriler **sıklık tablosu**, **sütun grafiği**, **çizgi grafiği** ve **daire grafiği** ile gösterilebilir. Hangi gösterimin seçileceği verinin türüne ve amaca bağlıdır."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Çizgi grafiği: zamana bağlı değişimi gösterir (aylara göre sıcaklık).",
+          "Sütun grafiği: kategorileri karşılaştırır (sınıflara göre öğrenci sayısı).",
+          "Daire grafiği: bir bütünün parçalarını gösterir (bütçenin dağılımı)."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "Daire grafiğinde bütün 360°'dir. Bir dilimin merkez açısı = (parça ÷ bütün) × 360°."
+      },
+      {
+        "type": "example",
+        "body": "40 öğrenciden 10'u voleybolu seçmişse:\ndilim açısı = 10/40 × 360° = 90°"
+      },
+      {
+        "type": "tip",
+        "body": "Grafik sorularında önce eksenlerin neyi ve hangi birimle gösterdiğini oku. Hataların çoğu ölçeği yanlış okumaktan gelir."
+      },
+      {
+        "type": "video",
+        "youtubeId": "Y_8FJixuDrU",
+        "title": "Veri Analizi",
+        "channel": "Partikül Matematik",
+        "views": "197 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "KEzB33Zdcx0",
+        "title": "Veri Analizi · 5 Dakikada Tekrar",
+        "channel": "tonguç 8. Sınıf",
+        "views": "215 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "JmWBv82UJgQ",
+        "title": "Veri Analizi · Yeni Nesil Soru Çözümü",
+        "channel": "Partikül Matematik",
+        "views": "80 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "kQHkVVbN_t4",
+        "title": "Veri Analizi · LGS 2027",
+        "channel": "Partikül Matematik",
+        "views": "56 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "grafik",
+      "daire grafiği",
+      "sütun",
+      "çizgi grafiği",
+      "veri",
+      "tablo"
+    ]
+  },
+  {
+    "id": "mat-8-olasilik",
+    "subject": "matematik",
+    "unit": "Basit Olayların Olma Olasılığı",
+    "title": "Basit Olayların Olma Olasılığı",
+    "outcomeCodes": [
+      "M.8.5.1.1",
+      "M.8.5.1.2",
+      "M.8.5.1.3"
+    ],
+    "colorKey": "math",
+    "summary": "Örnek uzay, olay, eş olasılık, kesin ve imkânsız olay.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Bir deneyin bütün olası sonuçlarına **örnek uzay**, istenen sonuçlara **olay** denir. Zar atma deneyinde örnek uzay {1, 2, 3, 4, 5, 6} kümesidir."
+      },
+      {
+        "type": "text",
+        "body": "Sonuçlar eş olasılıklı ise: **Olasılık = istenen durum sayısı ÷ tüm durum sayısı**."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Olasılık 0 ile 1 arasında bir değerdir.",
+          "İmkânsız olayın olasılığı 0'dır (zarda 7 gelmesi).",
+          "Kesin olayın olasılığı 1'dir (zarda 7'den küçük gelmesi).",
+          "Bir olayın olma ve olmama olasılıklarının toplamı 1'dir."
+        ]
+      },
+      {
+        "type": "example",
+        "body": "Torbada 3 kırmızı, 5 mavi bilye var.\nKırmızı çekme olasılığı: 3/8\nMavi çekme olasılığı: 5/8\nToplam: 3/8 + 5/8 = 1"
+      },
+      {
+        "type": "tip",
+        "body": "'Hangisi daha olası?' sorularında kesirleri karşılaştır. Paydalar farklıysa ortak paydaya veya ondalık gösterime çevir."
+      },
+      {
+        "type": "video",
+        "youtubeId": "0JluS2tlHYA",
+        "title": "Olasılık",
+        "channel": "Partikül Matematik",
+        "views": "198 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "l8986sY3Tdg",
+        "title": "Olasılık",
+        "channel": "tonguç 8. Sınıf",
+        "views": "159 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "8oxqrYWi9Ug",
+        "title": "Olasılık · Tüm Soru Tipleri",
+        "channel": "Partikül Matematik",
+        "views": "53 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "no-kv05whvo",
+        "title": "Olasılık · Yeni Nesil Soru Çözümü",
+        "channel": "Partikül Matematik",
+        "views": "32 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "olasılık",
+      "zar",
+      "torba",
+      "örnek uzay",
+      "olay",
+      "kesin olay",
+      "imkansız"
+    ]
+  },
+  {
+    "id": "mat-8-cebirsel",
+    "subject": "matematik",
+    "unit": "Cebirsel İfadeler ve Özdeşlikler",
+    "title": "Cebirsel İfadeler ve Özdeşlikler",
+    "outcomeCodes": [
+      "M.8.2.1.1",
+      "M.8.2.1.2",
+      "M.8.2.1.3"
+    ],
+    "colorKey": "math",
+    "summary": "Cebirsel ifadelerle çarpma, özdeşlikler ve çarpanlara ayırma.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "İçinde bilinmeyen (değişken) bulunan ifadelere **cebirsel ifade** denir. 3x + 5 ifadesinde 3 **katsayı**, 5 **sabit terim**dir."
+      },
+      {
+        "type": "example",
+        "body": "Dağılma özelliği: 3(x + 4) = 3x + 12\nİki terimlilerin çarpımı: (x + 2)(x + 5) = x^2 + 5x + 2x + 10 = x^2 + 7x + 10"
+      },
+      {
+        "type": "text",
+        "body": "Değişkene hangi değer verilirse verilsin her zaman doğru olan eşitliklere **özdeşlik** denir."
+      },
+      {
+        "type": "list",
+        "items": [
+          "(a + b)^2 = a^2 + 2ab + b^2",
+          "(a − b)^2 = a^2 − 2ab + b^2",
+          "(a + b)(a − b) = a^2 − b^2  (iki kare farkı)"
+        ]
+      },
+      {
+        "type": "example",
+        "body": "(x + 3)^2 = x^2 + 6x + 9\n99^2 = (100 − 1)^2 = 10 000 − 200 + 1 = 9 801\nx^2 − 16 = (x − 4)(x + 4)"
+      },
+      {
+        "type": "text",
+        "body": "**Çarpanlara ayırma**: ortak çarpan parantezine alarak ya da özdeşlikleri tersten kullanarak yapılır. 6x + 9 = 3(2x + 3)."
+      },
+      {
+        "type": "tip",
+        "body": "(a + b)^2, a^2 + b^2'ye eşit değildir. Ortadaki 2ab terimini unutmak en sık yapılan hatadır."
+      },
+      {
+        "type": "video",
+        "youtubeId": "eqgU5Ar2y_0",
+        "title": "Cebirsel İfadeler",
+        "channel": "Partikül Matematik",
+        "views": "313 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "ONEzWxabe_4",
+        "title": "Özdeşlikler",
+        "channel": "Partikül Matematik",
+        "views": "173 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "pJnkc_Rh-94",
+        "title": "Cebirsel İfadeler",
+        "channel": "tonguç 8. Sınıf",
+        "views": "222 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "1XjqQvN_VUk",
+        "title": "Cebirsel İfadeler ve Özdeşlikler · Tüm Soru Tipleri",
+        "channel": "Partikül Matematik",
+        "views": "93 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "QbuGpAdlxv4",
+        "title": "Cebirsel İfadeler ve Özdeşlikler · Yeni Nesil Soru Çözümü",
+        "channel": "Partikül Matematik",
+        "views": "79 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "cebirsel",
+      "özdeşlik",
+      "iki kare farkı",
+      "tam kare",
+      "çarpanlara ayırma",
+      "katsayı",
+      "değişken"
+    ]
+  },
+  {
+    "id": "fen-8-mevsimler",
+    "subject": "fen",
+    "unit": "Mevsimler ve İklim",
+    "title": "Mevsimlerin Oluşumu",
+    "outcomeCodes": [
+      "F.8.1.1.1",
+      "F.8.1.1.2"
+    ],
+    "colorKey": "sci",
+    "summary": "Eksen eğikliği, dolanım ve Güneş ışınlarının geliş açısı.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Mevsimler, Dünya'nın **dönme ekseninin yaklaşık 23,5° eğik olması** ve Dünya'nın Güneş etrafında **dolanması** sonucunda oluşur."
+      },
+      {
+        "type": "text",
+        "body": "Güneş ışınlarının yere geliş açısı büyüdükçe birim yüzeye düşen enerji artar. Dik gelen ışınlar dar bir alanı ısıttığı için sıcaklık yükselir; eğik gelen ışınlar enerjiyi geniş bir alana yayar."
+      },
+      {
+        "type": "list",
+        "items": [
+          "21 Haziran: Işınlar Yengeç Dönencesi'ne dik gelir. Kuzey Yarım Küre'de yaz başlar, en uzun gündüz yaşanır.",
+          "21 Aralık: Işınlar Oğlak Dönencesi'ne dik gelir. Kuzey Yarım Küre'de kış başlar, en uzun gece yaşanır.",
+          "21 Mart ve 23 Eylül (ekinoks): Işınlar Ekvator'a dik gelir. Her yerde gece ve gündüz eşittir."
+        ]
+      },
+      {
+        "type": "tip",
+        "body": "Mevsimler Dünya'nın Güneş'e yaklaşıp uzaklaşmasıyla oluşmaz. Dünya, Kuzey Yarım Küre'de kış yaşanırken Güneş'e daha yakındır."
+      },
+      {
+        "type": "text",
+        "body": "Yarım kürelerde mevsimler birbirinin tersidir: Türkiye'de yaz yaşanırken Avustralya'da kış yaşanır."
+      },
+      {
+        "type": "video",
+        "youtubeId": "1lhtbG8l5Bc",
+        "title": "Mevsimlerin Oluşumu · Konu Özeti",
+        "channel": "tonguç 8. Sınıf",
+        "views": "734 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "alcKj5-UDoM",
+        "title": "Tekte Bitir: Mevsimler ve İklim",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "574 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "5qi0LGdLlow",
+        "title": "Mevsimler ve İklim · Full Tekrar Soru Çözümü",
+        "channel": "Mehmet HOCA ile FEN",
+        "views": "14 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "mevsim",
+      "eksen eğikliği",
+      "dönence",
+      "ekinoks",
+      "gündönümü",
+      "21 haziran",
+      "21 aralık",
+      "güneş ışınları"
+    ]
+  },
+  {
+    "id": "fen-8-iklim",
+    "subject": "fen",
+    "unit": "Mevsimler ve İklim",
+    "title": "İklim ve Hava Hareketleri",
+    "outcomeCodes": [
+      "F.8.1.2.1",
+      "F.8.1.2.2"
+    ],
+    "colorKey": "sci",
+    "summary": "Hava olayları ile iklim farkı, rüzgârın oluşumu.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Hava olayları (hava durumu)**: dar bir bölgede kısa sürede görülen değişimlerdir; birkaç saat ya da gün içinde değişebilir. **İklim**: geniş bir bölgede uzun yıllar (en az 30-35 yıl) boyunca görülen ortalama hava koşullarıdır."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Meteoroloji hava olaylarını inceler; bu alanda çalışanlara meteorolog denir.",
+          "Klimatoloji iklimi inceler; bu alanda çalışanlara klimatolog denir."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "Isınan hava genleşir, yoğunluğu azalır ve yükselir; yerde **alçak basınç** alanı oluşur. Soğuyan hava ağırlaşıp alçalır; **yüksek basınç** alanı oluşur."
+      },
+      {
+        "type": "text",
+        "body": "**Rüzgâr**, havanın yüksek basınç alanından alçak basınç alanına doğru yatay hareketidir. Basınç farkı arttıkça rüzgârın hızı artar."
+      },
+      {
+        "type": "example",
+        "body": "Gündüz kara denizden çabuk ısınır → kara üzerinde alçak basınç → rüzgâr denizden karaya eser (meltem).\nGece kara çabuk soğur → rüzgâr karadan denize eser."
+      },
+      {
+        "type": "tip",
+        "body": "'Bugün İzmir'de yağmur var' hava durumudur; 'Akdeniz ikliminde yazlar sıcak ve kurak geçer' iklimdir. Süre ve alan genişliği farkına bak."
+      },
+      {
+        "type": "video",
+        "youtubeId": "bHxvwVoCgZo",
+        "title": "İklim ve Hava Hareketleri · Konu Özeti",
+        "channel": "tonguç 8. Sınıf",
+        "views": "274 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "VEreprhnp4A",
+        "title": "İklim ve Hava Hareketleri",
+        "channel": "Derslike",
+        "views": "134 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "sMihuLxC49Y",
+        "title": "Mevsimler ve İklim · Çıkması Muhtemel 20 Soru",
+        "channel": "Mozaik Yayınları",
+        "views": "6 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "iklim",
+      "hava durumu",
+      "meteoroloji",
+      "klimatoloji",
+      "rüzgar",
+      "basınç",
+      "alçak basınç",
+      "yüksek basınç"
+    ]
+  },
+  {
+    "id": "fen-8-dna",
+    "subject": "fen",
+    "unit": "DNA ve Genetik Kod",
+    "title": "DNA ve Genetik Kod",
+    "outcomeCodes": [
+      "F.8.2.1.1",
+      "F.8.2.1.2"
+    ],
+    "colorKey": "sci",
+    "summary": "Nükleotid, gen, kromozom ilişkisi ve DNA'nın kendini eşlemesi.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Canlıların kalıtsal özelliklerini taşıyan molekül **DNA**'dır. Ökaryot hücrelerde DNA çekirdekte bulunur."
+      },
+      {
+        "type": "text",
+        "body": "DNA'nın yapı birimi **nükleotid**dir. Bir nükleotid; **fosfat**, **şeker (deoksiriboz)** ve **organik baz**dan oluşur."
+      },
+      {
+        "type": "list",
+        "items": [
+          "DNA'da dört çeşit baz vardır: Adenin (A), Timin (T), Guanin (G), Sitozin (C).",
+          "Karşılıklı zincirlerde A her zaman T ile, G her zaman C ile eşleşir.",
+          "Bu nedenle bir DNA'da A sayısı T sayısına, G sayısı C sayısına eşittir."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "**Gen**, DNA'nın belirli bir özelliği belirleyen bölümüdür. DNA proteinlerle paketlenerek **kromozom**u oluşturur. İnsanın vücut hücrelerinde 46 kromozom bulunur."
+      },
+      {
+        "type": "example",
+        "body": "Büyükten küçüğe: Kromozom > DNA > Gen > Nükleotid"
+      },
+      {
+        "type": "text",
+        "body": "Hücre bölünmeden önce DNA **kendini eşler**. İki zincir ayrılır, her zincirin karşısına uygun nükleotidler gelir ve iki özdeş DNA oluşur."
+      },
+      {
+        "type": "tip",
+        "body": "Bir zincirde 5'li dizi ATGCC ise karşı zincir TACGG olur. Eşleşme kuralını kullan: A-T, G-C."
+      },
+      {
+        "type": "video",
+        "youtubeId": "z3NI6YdqTGE",
+        "title": "DNA ve Genetik Kod · Konu Özeti",
+        "channel": "tonguç 8. Sınıf",
+        "views": "568 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "HQ3jznMto4Y",
+        "title": "DNA ve Genetik Kod · 5 Dakikada Tekrar",
+        "channel": "tonguç 8. Sınıf",
+        "views": "721 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "M79a7Iq7xbQ",
+        "title": "DNA ve Genetik Kod · LGS Tarzı Yeni Nesil Soru Çözümü",
+        "channel": "Derslike",
+        "views": "114 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "bKgemvMhgxE",
+        "title": "DNA ve Genetik Kod · Yeni Nesil Soru Çözümü",
+        "channel": "Derslike",
+        "views": "76 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "dna",
+      "nükleotid",
+      "gen",
+      "kromozom",
+      "adenin",
+      "timin",
+      "guanin",
+      "sitozin",
+      "eşlenme"
+    ]
+  },
+  {
+    "id": "fen-8-kalitim",
+    "subject": "fen",
+    "unit": "DNA ve Genetik Kod",
+    "title": "Kalıtım",
+    "outcomeCodes": [
+      "F.8.2.2.1",
+      "F.8.2.2.2"
+    ],
+    "colorKey": "sci",
+    "summary": "Baskın-çekinik gen, genotip-fenotip, çaprazlama ve olasılık.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Kalıtsal özelliklerin anne-babadan yavrulara aktarılmasına **kalıtım** denir. Kalıtımın temel ilkeleri **Mendel**'in bezelyelerle yaptığı deneylerle ortaya kondu."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Baskın gen büyük harfle (A), çekinik gen küçük harfle (a) gösterilir.",
+          "Baskın gen varken çekinik özellik görünmez. Çekinik özellik yalnızca aa durumunda ortaya çıkar.",
+          "Aynı genleri taşıyan (AA, aa) bireyler **homozigot (saf döl)**, farklı genleri taşıyan (Aa) bireyler **heterozigot (melez)**dir.",
+          "**Genotip** genetik yapıdır (Aa); **fenotip** dışarıdan görünen özelliktir (yuvarlak tohum)."
+        ]
+      },
+      {
+        "type": "example",
+        "body": "Aa × Aa çaprazlaması:\nOlası yavrular: AA, Aa, Aa, aa\nGenotip oranı → 1 AA : 2 Aa : 1 aa\nFenotip oranı → 3 baskın : 1 çekinik\nÇekinik özellikte olma olasılığı: 1/4"
+      },
+      {
+        "type": "tip",
+        "body": "Çaprazlama sorularında dörtlü tablo (Punnett karesi) çiz. Her ebeveynin gametini bir kenara yaz, kutuları doldur."
+      },
+      {
+        "type": "video",
+        "youtubeId": "bunxhLwjTjw",
+        "title": "Kalıtım · Detaylı Konu Anlatımı",
+        "channel": "tonguç 8. Sınıf",
+        "views": "550 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "Hy2EaB0l18M",
+        "title": "Kalıtım",
+        "channel": "tonguç 8. Sınıf",
+        "views": "389 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "c57SltWS0hk",
+        "title": "Kalıtım Soru Çözümü",
+        "channel": "tonguç 8. Sınıf",
+        "views": "104 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "gIDoLhQJ8-A",
+        "title": "Kalıtım · Yeni Nesil Sorular Nasıl Çözülür?",
+        "channel": "Derslike",
+        "views": "68 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "kalıtım",
+      "mendel",
+      "baskın",
+      "çekinik",
+      "genotip",
+      "fenotip",
+      "homozigot",
+      "heterozigot",
+      "çaprazlama",
+      "saf döl",
+      "melez"
+    ]
+  },
+  {
+    "id": "fen-8-mutasyon",
+    "subject": "fen",
+    "unit": "DNA ve Genetik Kod",
+    "title": "Mutasyon, Modifikasyon ve Adaptasyon",
+    "outcomeCodes": [
+      "F.8.2.3.1",
+      "F.8.2.3.2",
+      "F.8.2.4.1"
+    ],
+    "colorKey": "sci",
+    "summary": "Kalıtsal ve kalıtsal olmayan değişimler, ortama uyum, biyoteknoloji.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Mutasyon**: DNA'nın yapısında meydana gelen kalıcı değişikliklerdir. Radyasyon, bazı kimyasallar ve ultraviyole ışınlar mutasyona yol açabilir. Üreme hücrelerinde olan mutasyonlar sonraki nesillere aktarılır."
+      },
+      {
+        "type": "text",
+        "body": "**Modifikasyon**: çevre koşullarının etkisiyle canlıda oluşan, genlerin yapısını değiştirmeyen değişimlerdir. Kalıtsal değildir, yavrulara aktarılmaz."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Himalaya tavşanının soğuk bölgelerindeki tüylerinin siyah olması",
+          "Ortanca bitkisinin toprağın asitliğine göre farklı renkte çiçek açması",
+          "Güneşte kalan bir insanın teninin bronzlaşması",
+          "Spor yapan birinin kaslarının gelişmesi"
+        ]
+      },
+      {
+        "type": "text",
+        "body": "**Adaptasyon**: canlının yaşadığı ortamda hayatta kalma ve üreme şansını artıran kalıtsal özelliklerdir. Kutup ayısının kalın yağ tabakası ve kaktüsün diken biçimindeki yaprakları adaptasyondur."
+      },
+      {
+        "type": "text",
+        "body": "**Doğal seçilim**: ortama uyum sağlayan özelliklere sahip bireylerin daha çok hayatta kalıp üreyerek bu özellikleri sonraki nesillere aktarmasıdır."
+      },
+      {
+        "type": "text",
+        "body": "**Biyoteknoloji**: canlıları ve onların ürünlerini kullanarak yeni ürünler geliştirme teknolojisidir. Gen aktarımıyla insülin üreten bakteriler bunun bir örneğidir. Faydalarının yanında etik ve güvenlik tartışmaları da vardır."
+      },
+      {
+        "type": "tip",
+        "body": "Soru 'kalıtsal mı?' diye soruyorsa: mutasyon ve adaptasyon kalıtsaldır, modifikasyon kalıtsal değildir."
+      },
+      {
+        "type": "video",
+        "youtubeId": "uo7XTc_uDXY",
+        "title": "Mutasyon, Modifikasyon, Adaptasyon",
+        "channel": "tonguç 8. Sınıf",
+        "views": "289 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "2JiHldb0vRA",
+        "title": "Tekte Bitir: Mutasyon, Modifikasyon ve Biyoteknoloji",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "31 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "Wp4kdH_bSbg",
+        "title": "Mutasyon, Modifikasyon ve Adaptasyon · LGS Soru Çözümleri",
+        "channel": "Hocalara Geldik 8.Sınıf",
+        "views": "16 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "uwJciPXSIEU",
+        "title": "Mutasyon, Modifikasyon, Adaptasyon · Konu Konu Sorular",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "15 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "mutasyon",
+      "modifikasyon",
+      "adaptasyon",
+      "doğal seçilim",
+      "biyoteknoloji",
+      "genetik mühendisliği",
+      "himalaya tavşanı"
+    ]
+  },
+  {
+    "id": "fen-8-basinc",
+    "subject": "fen",
+    "unit": "Basınç",
+    "title": "Katı, Sıvı ve Gaz Basıncı",
+    "outcomeCodes": [
+      "F.8.3.1.1",
+      "F.8.3.1.2",
+      "F.8.3.1.3"
+    ],
+    "colorKey": "sci",
+    "summary": "Basıncı etkileyen değişkenler ve günlük hayattaki uygulamaları.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Basınç**, birim yüzeye dik olarak etki eden kuvvettir. Birimi N/m² ya da **Pascal (Pa)**'dır."
+      },
+      {
+        "type": "example",
+        "body": "Katı basıncı = Ağırlık ÷ Yüzey alanı\n60 N ağırlığındaki kutu 0,5 m² yüzeye oturuyorsa:\nP = 60 ÷ 0,5 = 120 Pa"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Katı basıncı ağırlık arttıkça artar, yüzey alanı arttıkça azalır.",
+          "Bıçak ve çivinin uçları basıncı artırmak için incedir.",
+          "Kar ayakkabısı ve iş makinelerinin paletleri basıncı azaltmak için geniştir."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "**Sıvı basıncı**, sıvının **derinliğine** ve **yoğunluğuna** bağlıdır. Kabın şekline, genişliğine ve sıvının miktarına bağlı değildir. Barajların alt kısmı bu yüzden daha kalın yapılır."
+      },
+      {
+        "type": "text",
+        "body": "Sıvılar kendilerine uygulanan basıncı her yöne aynen iletir (**Pascal ilkesi**). Hidrolik fren, kriko ve berber koltuğu bu ilkeyle çalışır."
+      },
+      {
+        "type": "text",
+        "body": "**Gaz basıncı**: Gaz tanecikleri bulundukları kabın her yerine çarparak basınç oluşturur. Atmosferin yeryüzüne uyguladığı basınca **açık hava basıncı** denir; yükseklik arttıkça azalır. Toricelli bu basıncı ilk ölçen bilim insanıdır."
+      },
+      {
+        "type": "tip",
+        "body": "Pipetle meyve suyu içerken pipetteki havayı çekersin; içerideki basınç azalır ve açık hava basıncı sıvıyı yukarı iter."
+      },
+      {
+        "type": "video",
+        "youtubeId": "r2FeQ1nezIs",
+        "title": "Katı - Sıvı Basıncı",
+        "channel": "tonguç 8. Sınıf",
+        "views": "639 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "ngE_L9p1a1A",
+        "title": "Tekte Bitir: Basınç",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "197 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "FIL_zJaZIO0",
+        "title": "Katı, Sıvı ve Gaz Basıncı · LGS Tarzı Soru Çözümü",
+        "channel": "Derslike",
+        "views": "106 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "K2eaIPnaJrs",
+        "title": "Sıvı Basıncı · Zor Sorular",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "69 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "basınç",
+      "katı basıncı",
+      "sıvı basıncı",
+      "gaz basıncı",
+      "açık hava basıncı",
+      "pascal",
+      "yüzey alanı",
+      "derinlik",
+      "yoğunluk"
+    ]
+  },
+  {
+    "id": "fen-8-periyodik",
+    "subject": "fen",
+    "unit": "Madde ve Endüstri",
+    "title": "Periyodik Sistem ve Değişimler",
+    "outcomeCodes": [
+      "F.8.4.1.1",
+      "F.8.4.1.2",
+      "F.8.4.2.1"
+    ],
+    "colorKey": "sci",
+    "summary": "Periyot-grup, metal-ametal-yarı metal-soygaz; fiziksel ve kimyasal değişim.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Elementleri ilk kez benzer özelliklerine ve atom kütlelerine göre düzenleyen **Mendeleyev**'dir. **Moseley** ise elementleri **atom numaralarına** göre sıralayarak bugünkü tablonun temelini oluşturdu."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Yatay sıralara **periyot** denir; 7 periyot vardır.",
+          "Dikey sütunlara **grup** denir; 18 grup vardır (8 tanesi A, 10 tanesi B grubu).",
+          "Aynı gruptaki elementlerin kimyasal özellikleri benzerdir."
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "1A: Alkali metaller (hidrojen hariç)",
+          "2A: Toprak alkali metaller",
+          "7A: Halojenler",
+          "8A: Soygazlar (He, Ne, Ar...), tepkimeye girmeye çok isteksizdir."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "**Metaller** parlaktır, ısı ve elektriği iyi iletir, tel ve levha hâline getirilebilir (cıva hariç oda sıcaklığında katıdır). **Ametaller** genellikle mattır, iletken değildir (grafit hariç), katıları kırılgandır. **Yarı metaller** hem metal hem ametal özelliği gösterir; bor ve silisyum örnektir."
+      },
+      {
+        "type": "text",
+        "body": "**Fiziksel değişim**: maddenin yalnızca dış görünüşü ya da hâli değişir, kimliği değişmez (buzun erimesi, kâğıdın yırtılması, şekerin suda çözünmesi). **Kimyasal değişim**: yeni madde oluşur (yanma, paslanma, çürüme, ekmeğin mayalanması)."
+      },
+      {
+        "type": "tip",
+        "body": "Renk değişimi, gaz çıkışı, ısı-ışık açığa çıkması ve kokunun değişmesi çoğunlukla kimyasal değişimin işaretidir."
+      },
+      {
+        "type": "video",
+        "youtubeId": "EVHEsMnWX7g",
+        "title": "Periyodik Sistem",
+        "channel": "tonguç 8. Sınıf",
+        "views": "289 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "HrADL7Qj-_0",
+        "title": "Periyodik Sistem",
+        "channel": "Derslike",
+        "views": "121 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "8RFW5spP8sY",
+        "title": "Tekte Bitir: Periyodik Sistem ve Kimyasal Tepkimeler",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "96 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "thiWTZk8yfg",
+        "title": "Periyodik Sistem · Soru Çözümü",
+        "channel": "Mozaik Yayınları",
+        "views": "3 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "periyodik",
+      "periyot",
+      "grup",
+      "metal",
+      "ametal",
+      "yarı metal",
+      "soygaz",
+      "fiziksel değişim",
+      "kimyasal değişim",
+      "mendeleyev",
+      "moseley"
+    ]
+  },
+  {
+    "id": "trk-8-sozcukte-anlam",
+    "subject": "turkce",
+    "unit": "Anlam Bilgisi",
+    "title": "Sözcükte Anlam",
+    "outcomeCodes": [
+      "T.8.3.5",
+      "T.8.3.6"
+    ],
+    "colorKey": "tr",
+    "summary": "Gerçek, mecaz, terim anlam; deyim ve atasözleri.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Bir sözcüğün akla gelen ilk anlamı **gerçek (temel) anlam**dır: 'Soğuk su içti.' Gerçek anlamdan tamamen uzaklaşan kullanım **mecaz anlam**dır: 'Bize soğuk davrandı.'"
+      },
+      {
+        "type": "text",
+        "body": "Gerçek anlamla ilgisini koruyarak yeni bir kavram karşılayan kullanım **yan anlam**dır: 'masanın ayağı', 'dağın eteği'. Bir bilim, sanat ya da meslek dalına özgü sözcükler **terim**dir: 'üçgen', 'fotosentez', 'özne'."
+      },
+      {
+        "type": "text",
+        "body": "**Deyim**: en az iki sözcükten oluşan, çoğunlukla mecaz anlamlı kalıplaşmış söz öbekleridir ('göz atmak', 'kulak vermek'). **Atasözü**: uzun deneyimlerle oluşmuş, öğüt veren kalıplaşmış cümlelerdir ('Damlaya damlaya göl olur')."
+      },
+      {
+        "type": "tip",
+        "body": "Bir sözcüğün anlamını bulurken sözcüğü cümleden çıkarıp yerine aynı anlamı taşıyan başka bir sözcük koymayı dene. Cümlenin anlamı korunuyorsa doğru yoldasın."
+      },
+      {
+        "type": "video",
+        "youtubeId": "5vTespso6nA",
+        "title": "Sözcükte Anlam",
+        "channel": "tonguç 8. Sınıf",
+        "views": "220 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "MeHh_AvxN8I",
+        "title": "Sözcükte Anlam",
+        "channel": "tonguç 8. Sınıf",
+        "views": "195 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "XAswwZDeApU",
+        "title": "8. Sınıf Sözcükte Anlam Soru Çözümü",
+        "channel": "Eyüp Hoca'yla Türkçe ve Edebiyat",
+        "views": "7 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "4RZqsvJvCrA",
+        "title": "Sözcükte Anlam · Soru Çözümü",
+        "channel": "Mozaik Yayınları",
+        "views": "1 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "gerçek anlam",
+      "mecaz",
+      "terim",
+      "deyim",
+      "atasözü",
+      "eş anlam",
+      "zıt anlam",
+      "yan anlam"
+    ]
+  },
+  {
+    "id": "trk-8-cumlede-anlam",
+    "subject": "turkce",
+    "unit": "Anlam Bilgisi",
+    "title": "Cümlede Anlam",
+    "outcomeCodes": [
+      "T.8.3.14",
+      "T.8.3.16"
+    ],
+    "colorKey": "tr",
+    "summary": "Neden-sonuç, amaç-sonuç, koşul-sonuç; öznel ve nesnel yargı.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Neden-sonuç**: bir yargının gerçekleşme nedeni verilir. 'Yağmur yağdığı için maç ertelendi.' **Amaç-sonuç**: eylemin hangi amaçla yapıldığı belirtilir. 'Sınavı kazanmak için çok çalıştı.'"
+      },
+      {
+        "type": "tip",
+        "body": "Neden-sonuç ile amaç-sonucu ayırmak için 'için' sözcüğünün yerine 'amacıyla' getir. Anlam bozulmuyorsa amaç-sonuçtur."
+      },
+      {
+        "type": "text",
+        "body": "**Koşul-sonuç**: bir yargının gerçekleşmesi bir şarta bağlıdır. 'Erken çıkarsan otobüse yetişirsin.'"
+      },
+      {
+        "type": "text",
+        "body": "**Nesnel** yargılar kanıtlanabilir, kişiden kişiye değişmez: 'Kitap 240 sayfadır.' **Öznel** yargılar kişisel görüş içerir, tartışılabilir: 'Kitabın sonu çok etkileyiciydi.'"
+      },
+      {
+        "type": "text",
+        "body": "**Örtülü anlam**: cümlede açıkça söylenmeyen ama sezdirilen anlamdır. 'Bu sefer de geç kalmadın.' cümlesi kişinin daha önce de geç kalmadığını sezdirir."
+      },
+      {
+        "type": "video",
+        "youtubeId": "WMs5-s0dX9M",
+        "title": "Cümlede Anlam · Detaylı Konu Anlatımı",
+        "channel": "tonguç 8. Sınıf",
+        "views": "124 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "VfB7AgVHB90",
+        "title": "Cümlede Anlam · Konu Özeti",
+        "channel": "tonguç 8. Sınıf",
+        "views": "100 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "EsIs1Wvp260",
+        "title": "Cümlede Anlam · LGS Tarzı Zor Sorular",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "14 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "wns-pCz8y3Q",
+        "title": "Tek Videoda Cümlede Anlam",
+        "channel": "Osman Sarı",
+        "views": "5 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "neden sonuç",
+      "amaç sonuç",
+      "koşul",
+      "öznel",
+      "nesnel",
+      "karşılaştırma",
+      "örtülü anlam"
+    ]
+  },
+  {
+    "id": "trk-8-paragraf",
+    "subject": "turkce",
+    "unit": "Anlam Bilgisi",
+    "title": "Paragrafta Anlam",
+    "outcomeCodes": [
+      "T.8.3.18",
+      "T.8.3.20",
+      "T.8.3.22"
+    ],
+    "colorKey": "tr",
+    "summary": "Ana düşünce, yardımcı düşünce, konu, başlık ve paragrafın yapısı.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Konu**: paragrafta neden söz edildiğidir; genellikle bir kelime grubuyla ifade edilir. **Ana düşünce**: yazarın okura vermek istediği temel mesajdır; bir yargı cümlesidir."
+      },
+      {
+        "type": "text",
+        "body": "**Yardımcı düşünceler** ana düşünceyi açıklar, örnekler ve destekler. Sorularda 'değinilmemiştir' ya da 'ulaşılamaz' ifadesi varsa her seçeneği metinde tek tek kontrol et."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Ana düşünce çoğunlukla paragrafın ilk ya da son cümlesindedir.",
+          "'Bu nedenle, sonuç olarak, kısacası' gibi ifadelerle başlayan cümleler genellikle ana düşünceyi verir.",
+          "Başlık, paragrafın konusunu kısa ve kapsayıcı biçimde yansıtmalıdır."
+        ]
+      },
+      {
+        "type": "tip",
+        "body": "LGS'de paragraf soruları uzun görünür ama soru kökünü önce okursan metinde neyi aradığını bilirsin. Önce soru, sonra metin."
+      },
+      {
+        "type": "video",
+        "youtubeId": "3FfnR5Cs75k",
+        "title": "LGS Paragraf Taktikleri",
+        "channel": "Rüştü Hoca ile LGS Türkçe",
+        "views": "61 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "inLuwmhO6BU",
+        "title": "LGS Paragraf Sorularında Etkili Çözüm Yolları",
+        "channel": "tonguç 8. Sınıf",
+        "views": "57 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "8twYWyvkwYg",
+        "title": "Paragrafta Anlam Soru Çözümü",
+        "channel": "tonguç 8. Sınıf",
+        "views": "199 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "CkJsj2PXeAo",
+        "title": "Paragraf Soru Çözümü · Zor Sorular",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "23 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "paragraf",
+      "ana düşünce",
+      "ana fikir",
+      "yardımcı düşünce",
+      "konu",
+      "başlık",
+      "giriş cümlesi"
+    ]
+  },
+  {
+    "id": "trk-8-fiilimsiler",
+    "subject": "turkce",
+    "unit": "Dil Bilgisi",
+    "title": "Fiilimsiler",
+    "outcomeCodes": [
+      "T.8.4.1"
+    ],
+    "colorKey": "tr",
+    "summary": "İsim-fiil, sıfat-fiil ve zarf-fiil ekleri.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Fiil kök ya da gövdelerine gelen bazı eklerle oluşan, cümlede isim, sıfat ya da zarf görevinde kullanılan sözcüklere **fiilimsi** denir. Fiilimsiler cümlede çekimli fiil olarak kullanılmaz."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**İsim-fiil**: -ma, -ış, -mak ekleri. 'Yüzmeyi çok seviyorum.' 'Bakışı ürkütücüydü.'",
+          "**Sıfat-fiil**: -an, -ası, -mez, -ar, -dik, -ecek, -miş ekleri. 'Gelecek yıl', 'okunası kitap', 'kırılmış vazo'.",
+          "**Zarf-fiil**: -ip, -arak, -ince, -ken, -meden, -dikçe, -ali, -esiye ekleri. 'Koşarak geldi.' 'Eve gelince aradı.'"
+        ]
+      },
+      {
+        "type": "tip",
+        "body": "Olumsuzluk eki -ma/-me ile isim-fiil eki -ma/-me karışabilir. 'Gelme!' cümlesinde ek olumsuzluk bildirir ve fiil çekimlidir; 'Gelmesi gecikti.' cümlesinde ise 'gelme' isim-fiildir."
+      },
+      {
+        "type": "example",
+        "body": "Eve **gelince** (zarf-fiil) **yazdığım** (sıfat-fiil) mektubu **okumayı** (isim-fiil) unutmadım."
+      },
+      {
+        "type": "video",
+        "youtubeId": "3Fd6ftsbDEM",
+        "title": "Tekte Bitir: Fiilimsiler · Full Konu Anlatımı",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "467 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "yqBsNgtPnWs",
+        "title": "Fiilimsi · Konu Özeti",
+        "channel": "tonguç 8. Sınıf",
+        "views": "628 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "Sz1OfiCNVW4",
+        "title": "Fiilimsiler · Yeni Nesil Soru Çözümü",
+        "channel": "tonguç 8. Sınıf",
+        "views": "137 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "CLcHy074vvY",
+        "title": "Fiilimsi Soru Çözümü · Öğreten Sorular",
+        "channel": "Neslihan Çopur",
+        "views": "58 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "fiilimsi",
+      "isim fiil",
+      "sıfat fiil",
+      "zarf fiil",
+      "-ma",
+      "-ış",
+      "-mak",
+      "-an",
+      "-ası",
+      "-dık",
+      "-ken",
+      "-ınca",
+      "-ıp"
+    ]
+  },
+  {
+    "id": "trk-8-ogeler",
+    "subject": "turkce",
+    "unit": "Dil Bilgisi",
+    "title": "Cümlenin Ögeleri",
+    "outcomeCodes": [
+      "T.8.4.2"
+    ],
+    "colorKey": "tr",
+    "summary": "Yüklem, özne, nesne, yer tamlayıcısı, zarf tamlayıcısı.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Cümlenin temel ögesi **yüklem**dir; iş, oluş ya da durum bildirir. Ögeler bulunurken önce yüklem bulunur, diğer sorular yükleme sorulur."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Özne**: yüklemdeki işi yapan. Soru: 'kim, ne?'",
+          "**Nesne**: işten etkilenen. Belirtili nesne 'neyi, kimi?', belirtisiz nesne 'ne?' sorusuyla bulunur.",
+          "**Yer tamlayıcısı (dolaylı tümleç)**: '-e, -de, -den' hâl ekiyle: 'nereye, nerede, nereden?'",
+          "**Zarf tamlayıcısı**: zaman, durum, miktar bildirir: 'ne zaman, nasıl, ne kadar?'"
+        ]
+      },
+      {
+        "type": "example",
+        "body": "Ali / dün akşam / kütüphaneden / iki kitap / aldı.\nÖzne / Zarf T. / Yer T. / Belirtisiz nesne / Yüklem"
+      },
+      {
+        "type": "tip",
+        "body": "'Ne?' sorusu hem özneyi hem belirtisiz nesneyi bulabilir. İşi yapanı bulduysan öznedir; işten etkileneni bulduysan nesnedir."
+      },
+      {
+        "type": "video",
+        "youtubeId": "xeN077ZDnrQ",
+        "title": "Cümlenin Ögeleri · 8. Sınıf",
+        "channel": "Derslike",
+        "views": "574 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "VwXLUYC8Xag",
+        "title": "Cümlenin Ögeleri · 5 Dakikada Tekrar",
+        "channel": "tonguç 8. Sınıf",
+        "views": "801 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "GUTkZWzi2uc",
+        "title": "Cümlenin Ögeleri Nasıl Bulunur? · Soru Çözümü",
+        "channel": "tonguç 8. Sınıf",
+        "views": "42 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "Clz77dA7Jos",
+        "title": "Cümlenin Ögeleri · Test Çözümü",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "39 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "öge",
+      "yüklem",
+      "özne",
+      "nesne",
+      "dolaylı tümleç",
+      "yer tamlayıcısı",
+      "zarf tamlayıcısı",
+      "belirtili nesne"
+    ]
+  },
+  {
+    "id": "trk-8-yazim-noktalama",
+    "subject": "turkce",
+    "unit": "Dil Bilgisi",
+    "title": "Yazım ve Noktalama",
+    "outcomeCodes": [
+      "T.8.4.6",
+      "T.8.4.7"
+    ],
+    "colorKey": "tr",
+    "summary": "Büyük harflerin, bağlaç 'de' ve 'ki'nin yazımı; virgül, noktalı virgül, iki nokta.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Bağlaç olan **de/da** ve **ki** ayrı yazılır: 'Ben de geldim.' 'Duydum ki gidiyorsun.' Hâl eki olan -de/-da bitişik yazılır: 'Evde kaldım.'"
+      },
+      {
+        "type": "tip",
+        "body": "'De'yi cümleden çıkar: anlam bozulmuyorsa bağlaçtır ve ayrı yazılır. 'Ben de geldim' → 'Ben geldim' (anlam korunur)."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Virgül**: eş görevli sözcükleri ayırır; uzun cümlelerde özneden sonra kullanılabilir; hitaplardan sonra konur.",
+          "**Noktalı virgül**: ögeleri arasında virgül bulunan eş görevli cümleleri ya da tür ayrımı yapılan grupları ayırır.",
+          "**İki nokta**: açıklama ve örnek verilecek cümlenin sonuna konur.",
+          "**Kesme işareti**: özel adlara gelen çekim eklerini ayırır: Ankara'ya, Atatürk'ün."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "Kurum, kuruluş, kitap ve dergi adları ile tarihî olay adları büyük harfle başlar: 'Türk Dil Kurumu', 'Kurtuluş Savaşı'. Mevsim ve ay adları belirli bir tarih bildirmiyorsa küçük yazılır."
+      },
+      {
+        "type": "video",
+        "youtubeId": "fTy1vtagJ2o",
+        "title": "Noktalama İşaretleri · 5 Dakikada Tekrar",
+        "channel": "tonguç 8. Sınıf",
+        "views": "265 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "UOWCB4Fl-vA",
+        "title": "Yazım Kuralları",
+        "channel": "tonguç 8. Sınıf",
+        "views": "129 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "W4wNXg2WMy0",
+        "title": "Yazım Kuralları · Soru Çözümü",
+        "channel": "Rüştü Hoca ile LGS Türkçe",
+        "views": "12 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "1hokBz4_RqQ",
+        "title": "Yazım Kuralları · Konu Anlatımı ve Soru Çözümü",
+        "channel": "Hocam Anlatır LGS Hazırlık",
+        "views": "1 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "yazım",
+      "noktalama",
+      "de bağlacı",
+      "ki",
+      "virgül",
+      "noktalı virgül",
+      "iki nokta",
+      "kesme işareti",
+      "büyük harf"
+    ]
+  },
+  {
+    "id": "trk-8-soz-sanatlari",
+    "subject": "turkce",
+    "unit": "Söz Sanatları ve Metin Türleri",
+    "title": "Söz Sanatları",
+    "outcomeCodes": [
+      "T.8.3.27"
+    ],
+    "colorKey": "tr",
+    "summary": "Benzetme, kişileştirme, konuşturma, abartma.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Benzetme (teşbih)**: aralarında ilgi bulunan iki varlıktan zayıf olanı güçlü olana benzetmektir. 'Aslan gibi güçlü bir adam.'"
+      },
+      {
+        "type": "text",
+        "body": "**Kişileştirme (teşhis)**: insan dışındaki varlıklara insana özgü özellikler vermektir. 'Ağaçlar rüzgârda dertlerini fısıldıyordu.'"
+      },
+      {
+        "type": "text",
+        "body": "**Konuşturma (intak)**: insan dışındaki varlıkları konuşturmaktır. Konuşturma olan yerde kişileştirme de vardır, ama her kişileştirme konuşturma değildir."
+      },
+      {
+        "type": "text",
+        "body": "**Abartma (mübalağa)**: bir durumu olduğundan çok büyük ya da küçük göstermektir. 'Bir ağladı, dereler taştı.'"
+      },
+      {
+        "type": "tip",
+        "body": "Konuşturma için tırnak içinde bir konuşma ya da 'dedi, söyledi' gibi bir anlatım arayın."
+      },
+      {
+        "type": "video",
+        "youtubeId": "oywQbXo1zqs",
+        "title": "Söz Sanatları",
+        "channel": "tonguç 8. Sınıf",
+        "views": "66 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "45cQKhfsOxU",
+        "title": "Tekte Bitir: Söz Sanatları",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "7 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "ljA4MgClNT4",
+        "title": "Söz Sanatları · Soru Çözümleri",
+        "channel": "Hocalara Geldik 8.Sınıf",
+        "views": "10 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "söz sanatı",
+      "benzetme",
+      "teşbih",
+      "kişileştirme",
+      "teşhis",
+      "konuşturma",
+      "intak",
+      "abartma",
+      "mübalağa"
+    ]
+  },
+  {
+    "id": "ink-8-kahraman",
+    "subject": "inkilap",
+    "unit": "Bir Kahraman Doğuyor",
+    "title": "Bir Kahraman Doğuyor",
+    "outcomeCodes": [
+      "İTA.8.1.1",
+      "İTA.8.1.2",
+      "İTA.8.1.3",
+      "İTA.8.1.4"
+    ],
+    "colorKey": "hist",
+    "summary": "20. yüzyıl başında Avrupa ve Osmanlı Devleti; Mustafa Kemal'in çocukluğu, eğitimi ve askerlik hayatı.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Fransız İhtilali (1789)** eşitlik, özgürlük, adalet ve **milliyetçilik** fikirlerini yaydı. Milliyetçilik, çok uluslu yapıdaki Osmanlı Devleti'nde ayrılıkçı isyanlara yol açtı."
+      },
+      {
+        "type": "text",
+        "body": "**Sanayi İnkılabı** ile Avrupa devletleri ham madde ve pazar arayışına girdi. Bu durum sömürgecilik yarışını hızlandırdı ve Osmanlı toprakları hedef hâline geldi."
+      },
+      {
+        "type": "text",
+        "body": "Mustafa Kemal 1881'de **Selanik**'te doğdu. Babası Ali Rıza Efendi, annesi Zübeyde Hanım'dır. Selanik; farklı kültürlerin bir arada yaşadığı, yeni fikirlerin hızla yayıldığı bir liman şehriydi ve onun fikir dünyasını etkiledi."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Mahalle Mektebi ve Şemsi Efendi Okulu",
+          "Selanik Askerî Rüştiyesi: matematik öğretmeni ona 'Kemal' adını verdi.",
+          "Manastır Askerî İdadisi: Ömer Naci ile tanıştı; edebiyata ve hitabete ilgisi arttı.",
+          "İstanbul Harbiye ve Harp Akademisi: 1905'te kurmay yüzbaşı olarak mezun oldu."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "Mustafa Kemal **Trablusgarp Savaşı**'nda (1911) Tobruk ve Derne'de, **Balkan Savaşları**'nda Gelibolu ve Bolayır'da görev yaptı."
+      },
+      {
+        "type": "text",
+        "body": "Birinci Dünya Savaşı'nda **Çanakkale Cephesi**'nde Arıburnu, Anafartalar ve Conkbayırı'nda kazandığı başarılarla öne çıktı. Bu zafer, İstanbul'un işgalini geciktirdi ve Mustafa Kemal'in tanınmasını sağladı. Ardından Kafkas Cephesi'nde Muş ve Bitlis'i geri aldı."
+      },
+      {
+        "type": "tip",
+        "body": "LGS'de bu ünitede ezberden çok yorum sorulur: bir olayın sonucunu ya da Mustafa Kemal'in kişilik özelliğiyle ilişkisini bulman istenir. Örneğin Selanik'in kültürel çeşitliliği onun açık fikirli olmasına katkı sağlamıştır."
+      },
+      {
+        "type": "video",
+        "youtubeId": "0LK_U4dld_A",
+        "title": "Bir Kahraman Doğuyor, Millî Uyanış · Full Tekrar",
+        "channel": "tonguç 8. Sınıf",
+        "views": "221 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "QlVIK4Zz3iA",
+        "title": "1. Ünite Full Tekrar · Bir Kahraman Doğuyor",
+        "channel": "Sosyal Kale",
+        "views": "131 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "4A8JPHZicFk",
+        "title": "Bir Kahraman Doğuyor · Yeni Nesil Soru Çözümü",
+        "channel": "tonguç 8. Sınıf",
+        "views": "50 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "ev2RrfZiBH0",
+        "title": "Bir Kahraman Doğuyor · Konu Tekrarı",
+        "channel": "Hocalara Geldik 8.Sınıf",
+        "views": "53 B",
+        "kind": "anlatim",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "fransız ihtilali",
+      "sanayi inkılabı",
+      "milliyetçilik",
+      "selanik",
+      "manastır",
+      "harbiye",
+      "trablusgarp",
+      "balkan",
+      "çanakkale",
+      "mustafa kemal çocukluk",
+      "zübeyde hanım",
+      "ali rıza efendi"
+    ]
+  },
+  {
+    "id": "ink-8-milli-uyanis",
+    "subject": "inkilap",
+    "unit": "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar",
+    "title": "Mondros, İşgaller ve Cemiyetler",
+    "outcomeCodes": [
+      "İTA.8.2.1",
+      "İTA.8.2.2"
+    ],
+    "colorKey": "hist",
+    "summary": "Mondros Ateşkes Antlaşması, işgaller, Kuvâ-yi Millîye ve cemiyetler.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Birinci Dünya Savaşı'nı kaybeden Osmanlı Devleti **30 Ekim 1918**'de **Mondros Ateşkes Antlaşması**'nı imzaladı. Antlaşma, Osmanlı'nın fiilen sona ermesine yol açacak ağır şartlar içeriyordu."
+      },
+      {
+        "type": "list",
+        "items": [
+          "7. madde: İtilaf Devletleri güvenliklerini tehdit eden herhangi bir stratejik noktayı işgal edebilecekti.",
+          "24. madde: Doğu'daki altı vilayette (Vilâyât-ı Sitte) karışıklık çıkarsa buralar işgal edilebilecekti.",
+          "Ordu terhis edilecek, boğazlar açılacaktı."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "Antlaşmanın ardından işgaller başladı. **15 Mayıs 1919**'da İzmir'in Yunanlar tarafından işgali halkta büyük tepki doğurdu; gazeteci **Hasan Tahsin** düşmana ilk kurşunu attı."
+      },
+      {
+        "type": "text",
+        "body": "İşgallere karşı halkın kendi imkânlarıyla kurduğu silahlı direniş birliklerine **Kuvâ-yi Millîye** denir. Düzenli ordu kurulana kadar düşmanı oyalamış, halkta direniş ruhunu canlı tutmuştur."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Millî (yararlı) cemiyetler: Müdafaa-i Hukuk cemiyetleri, Redd-i İlhak, Kilikyalılar. Amaçları bölgelerini işgalden korumaktı.",
+          "Zararlı cemiyetler: Mavri Mira, Etnik-i Eterya, Pontus, Taşnak ve Hınçak gibi azınlık cemiyetleri; Osmanlı topraklarında devlet kurmayı amaçladılar."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "Mustafa Kemal **19 Mayıs 1919**'da Samsun'a çıkarak Millî Mücadele'yi başlattı. Havza Genelgesi ile halkı işgalleri protesto mitingleri düzenlemeye çağırdı."
+      },
+      {
+        "type": "tip",
+        "body": "Millî cemiyetler bölgeseldi; yalnızca kendi bölgelerini savundular. Bu eksikliği Sivas Kongresi'nde tüm cemiyetlerin birleştirilmesi giderdi."
+      },
+      {
+        "type": "video",
+        "youtubeId": "3g8RdBuSunU",
+        "title": "Tekte Bitir: Millî Uyanış",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "115 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "A5_CA6DSebU",
+        "title": "2. Ünite Full Tekrar · Millî Uyanış",
+        "channel": "Sosyal Kale",
+        "views": "80 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "rLkalXajTMQ",
+        "title": "Tek Videoda Hallet: Millî Uyanış · Full Konu Tekrarı",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "174 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "quTXVoAbUgA",
+        "title": "Mondros Ateşkes Antlaşması · Konu Anlatımı ve Soru Çözümü",
+        "channel": "Hocam Anlatır LGS Hazırlık",
+        "views": "1 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "mondros",
+      "işgal",
+      "kuvayi milliye",
+      "cemiyet",
+      "müdafaa-i hukuk",
+      "izmir'in işgali",
+      "hasan tahsin",
+      "7. madde",
+      "24. madde",
+      "samsun",
+      "19 mayıs"
+    ]
+  },
+  {
+    "id": "ink-8-kongreler",
+    "subject": "inkilap",
+    "unit": "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar",
+    "title": "Genelgeler, Kongreler ve TBMM",
+    "outcomeCodes": [
+      "İTA.8.2.3",
+      "İTA.8.2.4",
+      "İTA.8.2.5"
+    ],
+    "colorKey": "hist",
+    "summary": "Amasya Genelgesi, Erzurum ve Sivas kongreleri, Misak-ı Millî, TBMM'nin açılması.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Amasya Genelgesi (22 Haziran 1919)**: 'Vatanın bütünlüğü, milletin bağımsızlığı tehlikededir.' ve 'Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.' ifadeleriyle **millî egemenlik** fikri ilk kez açıkça ortaya kondu. Millî Mücadele'nin amacı, gerekçesi ve yöntemi belirlendi."
+      },
+      {
+        "type": "text",
+        "body": "**Erzurum Kongresi (Temmuz-Ağustos 1919)**: Toplanış bakımından bölgesel, aldığı kararlar bakımından millîdir. **Manda ve himaye** ilk kez burada reddedildi."
+      },
+      {
+        "type": "text",
+        "body": "**Sivas Kongresi (Eylül 1919)**: Hem toplanış hem karar bakımından millîdir. Bütün millî cemiyetler **Anadolu ve Rumeli Müdafaa-i Hukuk Cemiyeti** adı altında birleştirildi; Heyet-i Temsiliye tüm yurdu temsil eder hâle geldi. Manda ve himaye kesin olarak reddedildi."
+      },
+      {
+        "type": "text",
+        "body": "**Misak-ı Millî (28 Ocak 1920)**: Son Osmanlı Mebusan Meclisi'nin kabul ettiği millî andır; Türk yurdunun sınırlarını ve bağımsızlık şartlarını belirledi."
+      },
+      {
+        "type": "text",
+        "body": "İstanbul'un 16 Mart 1920'de resmen işgal edilmesi ve Mebusan Meclisi'nin dağıtılması üzerine **23 Nisan 1920**'de Ankara'da **Türkiye Büyük Millet Meclisi** açıldı. Millî egemenliğe dayanan yeni bir yönetimin temeli atıldı."
+      },
+      {
+        "type": "example",
+        "body": "Sıralama:\n19 Mayıs 1919 Samsun → 22 Haziran Amasya Genelgesi → Temmuz Erzurum Kongresi → Eylül Sivas Kongresi → 28 Ocak 1920 Misak-ı Millî → 16 Mart İstanbul'un işgali → 23 Nisan 1920 TBMM"
+      },
+      {
+        "type": "video",
+        "youtubeId": "wijeIlABg3M",
+        "title": "Millî Mücadele Hazırlık Dönemi · Genelgeler ve Kongreler",
+        "channel": "Sosyal Kale",
+        "views": "659 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "yCWJJIQZM7U",
+        "title": "Genelge ve Kongreler",
+        "channel": "Buğra Hoca",
+        "views": "49 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "FIvjt_y2odY",
+        "title": "İstiklal Yolculuğu · Erzurum ve Sivas Kongresi",
+        "channel": "tonguç 8. Sınıf",
+        "views": "23 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "6Cz2lKn5kVc",
+        "title": "TBMM'nin Açılması ve İsyanlar",
+        "channel": "tonguç 8. Sınıf",
+        "views": "15 B",
+        "kind": "anlatim",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "amasya genelgesi",
+      "erzurum kongresi",
+      "sivas kongresi",
+      "misak-ı milli",
+      "tbmm",
+      "23 nisan",
+      "heyet-i temsiliye",
+      "manda",
+      "himaye",
+      "ulusal egemenlik"
+    ]
+  },
+  {
+    "id": "ink-8-istiklal",
+    "subject": "inkilap",
+    "unit": "Millî Bir Destan: Ya İstiklal Ya Ölüm",
+    "title": "Cepheler ve Zafere Giden Yol",
+    "outcomeCodes": [
+      "İTA.8.3.1",
+      "İTA.8.3.2",
+      "İTA.8.3.3",
+      "İTA.8.3.4"
+    ],
+    "colorKey": "hist",
+    "summary": "Sevr, Doğu-Güney-Batı cepheleri, Sakarya, Büyük Taarruz, Mudanya ve Lozan.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Sevr Antlaşması (10 Ağustos 1920)**: Osmanlı Devleti'ni paylaşmayı amaçlayan, uygulanamamış bir antlaşmadır. TBMM bu antlaşmayı tanımadı."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Doğu Cephesi**: Kâzım Karabekir Paşa Ermenilere karşı başarı kazandı; **Gümrü Antlaşması** (1920) TBMM'nin imzaladığı ilk uluslararası antlaşmadır.",
+          "**Güney Cephesi**: Antep, Maraş ve Urfa'da halk Kuvâ-yi Millîye ile Fransızlara karşı direndi.",
+          "**Batı Cephesi**: Düzenli ordu I. ve II. İnönü muharebelerinde Yunan ilerleyişini durdurdu."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "Kütahya-Eskişehir muharebelerindeki yenilgiden sonra Mustafa Kemal **Başkomutan** oldu ve orduyu donatmak için **Tekâlif-i Millîye** emirlerini yayımladı. **Sakarya Meydan Muharebesi** (Ağustos-Eylül 1921) kazanıldı; Mustafa Kemal'e mareşallik rütbesi ve gazilik unvanı verildi."
+      },
+      {
+        "type": "text",
+        "body": "**Büyük Taarruz** 26 Ağustos 1922'de başladı; 30 Ağustos'ta Başkomutanlık Meydan Muharebesi kazanıldı. **Mudanya Ateşkes Antlaşması** (11 Ekim 1922) ile İstanbul ve Doğu Trakya savaşmadan kurtarıldı."
+      },
+      {
+        "type": "text",
+        "body": "**Lozan Barış Antlaşması (24 Temmuz 1923)**: Türkiye'nin bağımsızlığı uluslararası alanda kabul edildi; kapitülasyonlar kaldırıldı."
+      },
+      {
+        "type": "example",
+        "body": "Kronoloji:\nGümrü (Aralık 1920) → I. İnönü (Ocak 1921) → II. İnönü (Mart-Nisan 1921) → Kütahya-Eskişehir (Temmuz 1921) → Sakarya (Ağustos-Eylül 1921) → Büyük Taarruz (Ağustos 1922) → Mudanya (Ekim 1922) → Lozan (Temmuz 1923)"
+      },
+      {
+        "type": "tip",
+        "body": "Tekâlif-i Millîye Sakarya'dan önce, mareşallik ve gazilik unvanı Sakarya'dan sonradır. Sıralama soruları için bu ikisini birbirine bağla."
+      },
+      {
+        "type": "video",
+        "youtubeId": "bYnOoZusJio",
+        "title": "3. Ünite Full Tekrar · Ya İstiklal Ya Ölüm",
+        "channel": "Derslike",
+        "views": "246 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "gOXZ9JsvxlE",
+        "title": "Tekte Bitir: Ya İstiklal Ya Ölüm",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "76 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "nETFxAjuOvQ",
+        "title": "3. Ünite Soru Çözümü · LGS Tarzı",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "9 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "BWL636zYAh0",
+        "title": "3. Ünite Full Tekrar · Ya İstiklal Ya Ölüm",
+        "channel": "Sosyal Kale",
+        "views": "7 B",
+        "kind": "anlatim",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "sevr",
+      "inönü",
+      "sakarya",
+      "büyük taarruz",
+      "başkomutan",
+      "mudanya",
+      "lozan",
+      "gümrü",
+      "tekalif-i milliye",
+      "kütahya eskişehir",
+      "cephe",
+      "kazım karabekir"
+    ]
+  },
+  {
+    "id": "din-8-kader",
+    "subject": "din",
+    "unit": "Kader İnancı",
+    "title": "Kader ve Kaza İnancı",
+    "outcomeCodes": [
+      "DKAB.8.1.1",
+      "DKAB.8.1.2",
+      "DKAB.8.1.3",
+      "DKAB.8.1.4"
+    ],
+    "colorKey": "rel",
+    "summary": "Kader, kaza, evrendeki ilahi yasalar, irade, tevekkül, ecel ve rızık.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Kader**: Allah'ın, olacak her şeyi önceden bilmesi ve bir ölçüye göre belirlemesidir. **Kaza**: Bu belirlenen şeylerin zamanı gelince gerçekleşmesidir."
+      },
+      {
+        "type": "text",
+        "body": "Evrende her şey bir düzen ve ölçü içindedir. Bu düzeni sağlayan kurallara **ilahi yasalar** denir."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Fiziksel yasalar: Dünya'nın dönmesi, suyun 100 °C'de kaynaması",
+          "Biyolojik yasalar: canlıların doğması, büyümesi, üremesi",
+          "Toplumsal yasalar: adaletin toplumu ayakta tutması, haksızlığın çöküşe yol açması",
+          "Ahlaki yasalar: iyiliğin iyilik, kötülüğün kötülük getirmesi"
+        ]
+      },
+      {
+        "type": "text",
+        "body": "Allah insana akıl ve **irade** (seçme özgürlüğü) vermiştir. İnsan, iradesiyle yaptığı seçimlerden sorumludur. Kader inancı, insanın sorumluluktan kaçmasına gerekçe olamaz."
+      },
+      {
+        "type": "text",
+        "body": "**Tevekkül**: Bir iş için gereken bütün çabayı gösterdikten sonra sonucu Allah'a bırakmaktır. Çalışmadan sonuç beklemek tevekkül değildir."
+      },
+      {
+        "type": "text",
+        "body": "**Ecel**: Canlının dünya hayatının sona ermesidir. **Rızık**: Canlıların yararlandığı her şeydir; insan rızkını helal yoldan çalışarak kazanmalıdır."
+      },
+      {
+        "type": "tip",
+        "body": "Sorularda 'sınava hazırlanmadan başarılı olmayı ummak' gibi bir örnek varsa bu tevekküle uygun değildir; çaba ve dua birlikte olmalıdır."
+      },
+      {
+        "type": "video",
+        "youtubeId": "5lM7NZ48AFk",
+        "title": "Kader ve Kaza İnancı · Konu Özeti",
+        "channel": "tonguç 8. Sınıf",
+        "views": "139 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "NxBTNC1pAig",
+        "title": "Kader İnancı · 1. Ünite Özet",
+        "channel": "Cebrail Hocam",
+        "views": "41 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "qoXY-DCfYOQ",
+        "title": "Kader ve Kaza İnancı · Soru Çözümü",
+        "channel": "Cebrail Hocam",
+        "views": "19 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "Sh6FrKfJXJw",
+        "title": "1. Ünite Kader İnancı · Soru Çözümü",
+        "channel": "Cebrail Hocam",
+        "views": "4 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "kader",
+      "kaza",
+      "ilahi yasa",
+      "irade",
+      "külli irade",
+      "cüzi irade",
+      "tevekkül",
+      "ecel",
+      "rızık",
+      "sağlık",
+      "ömür"
+    ]
+  },
+  {
+    "id": "din-8-zekat",
+    "subject": "din",
+    "unit": "Zekât ve Sadaka",
+    "title": "Zekât ve Sadaka",
+    "outcomeCodes": [
+      "DKAB.8.2.1",
+      "DKAB.8.2.2",
+      "DKAB.8.2.3"
+    ],
+    "colorKey": "rel",
+    "summary": "Zekât ibadeti, kimlere verileceği, sadaka çeşitleri ve infak.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "**Zekât**: Dinen zengin sayılan (nisap miktarı mala sahip) Müslümanın, malının belli bir oranını yılda bir kez ihtiyaç sahiplerine vermesidir. Zekât, İslam'ın beş şartından biridir."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Zekât verilebilecek yerler Kur'an'da (Tevbe suresi 60. ayet) belirtilmiştir: fakirler, yoksullar, borçlular, yolda kalmışlar ve diğerleri.",
+          "Kişi zekâtını anne, baba, eş ve çocuklarına veremez; çünkü onların bakımı zaten kendisine aittir.",
+          "Zekâtın yaygın oranı kırkta birdir (%2,5)."
+        ]
+      },
+      {
+        "type": "text",
+        "body": "**Sadaka**: Karşılık beklemeden, Allah rızası için yapılan her türlü iyiliktir. Sadaka yalnızca maddi değildir; güler yüz, güzel söz ve yoldaki bir engeli kaldırmak da sadakadır."
+      },
+      {
+        "type": "text",
+        "body": "**Fitre (sadaka-i fıtr)**: Ramazan ayında, bayram namazından önce ihtiyaç sahiplerine verilen yardımdır. **Sadaka-i câriye**: Okul, çeşme, kütüphane gibi faydası sürekli devam eden hayırlardır."
+      },
+      {
+        "type": "text",
+        "body": "Zekât ve sadaka toplumda yardımlaşmayı ve dayanışmayı güçlendirir, zengin ile yoksul arasındaki uçurumu azaltır, insanı cimrilikten arındırır."
+      },
+      {
+        "type": "video",
+        "youtubeId": "MJtZSEIhl84",
+        "title": "Zekât: Kime Verilir, Nasıl Hesaplanır?",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "48 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "bkEdlR0nMWQ",
+        "title": "Zekât ve Sadaka İbadeti",
+        "channel": "tonguç 8. Sınıf",
+        "views": "38 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "GpM6S6Iae7I",
+        "title": "2. Ünite Soru Çözümü · Zekât ve Sadaka",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "15 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "ZXVg5Vyy_9s",
+        "title": "Zekât ve Sadaka İbadeti · Soru Çözümü",
+        "channel": "Cebrail Hocam",
+        "views": "5 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "zekat",
+      "sadaka",
+      "fitre",
+      "sadaka-i fıtr",
+      "infak",
+      "nisap",
+      "sadaka-i cariye",
+      "yardımlaşma"
+    ]
+  },
+  {
+    "id": "din-8-din-ve-hayat",
+    "subject": "din",
+    "unit": "Din ve Hayat",
+    "title": "Din ve Hayat",
+    "outcomeCodes": [
+      "DKAB.8.3.1",
+      "DKAB.8.3.2",
+      "DKAB.8.3.3"
+    ],
+    "colorKey": "rel",
+    "summary": "Dinin birey, aile ve toplum hayatına etkileri; din ve kültür, din ve çevre.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Din; bireye hayatın anlamını sorgulama, iç huzur ve ahlaki ilkeler kazandırır. Doğruluk, adalet, merhamet ve sorumluluk gibi değerlerle insanın davranışlarına yön verir."
+      },
+      {
+        "type": "text",
+        "body": "Din, toplumda **birlik ve beraberliği** destekler. Ortak ibadetler, bayramlar ve yardımlaşma geleneği insanları birbirine yakınlaştırır."
+      },
+      {
+        "type": "text",
+        "body": "Dinin kültür ve sanata etkileri her yerde görülür: cami ve külliye mimarisi, hat, tezhip ve ebru sanatları, ilahiler ve geleneksel giyim bunlara örnektir."
+      },
+      {
+        "type": "text",
+        "body": "İslam, doğayı Allah'ın bir emaneti olarak görür. Suyu israf etmemek, canlılara merhamet göstermek ve çevreyi korumak dinî bir sorumluluktur."
+      },
+      {
+        "type": "tip",
+        "body": "Bu ünitedeki sorular genellikle bir metin veya durum verip 'dinin hangi alandaki etkisini gösterir?' diye sorar. Metindeki anahtar kelimeye bak: aile, sanat, çevre, toplum."
+      },
+      {
+        "type": "video",
+        "youtubeId": "Sw6c8Uwirgc",
+        "title": "Din ve Hayat",
+        "channel": "tonguç 8. Sınıf",
+        "views": "200 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "ac0bqGDNjEo",
+        "title": "Din, Birey ve Toplum",
+        "channel": "tonguç 8. Sınıf",
+        "views": "85 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "4igA04ju7Hk",
+        "title": "Din ve Hayat · LGS Kampı",
+        "channel": "Cebrail Hocam",
+        "views": "25 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "QzVx8NFKZI0",
+        "title": "3. Ünite Din ve Hayat · Soru Çözümü",
+        "channel": "Cebrail Hocam",
+        "views": "3 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "din ve hayat",
+      "birey",
+      "toplum",
+      "aile",
+      "kültür",
+      "çevre",
+      "sanat",
+      "mimari",
+      "temel değerler"
+    ]
+  },
+  {
+    "id": "ing-8-friendship",
+    "subject": "ingilizce",
+    "unit": "Unit 1 · Friendship",
+    "title": "Friendship",
+    "outcomeCodes": [
+      "E8.1.SP1",
+      "E8.1.SP2",
+      "E8.1.R1"
+    ],
+    "colorKey": "eng",
+    "summary": "Davet kabul ve reddetme, özür dileme, açıklama yapma.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Bu ünitede bir daveti **kabul etme**, **reddetme**, **özür dileme** ve **gerekçe sunma** kalıplarını öğrenirsin."
+      },
+      {
+        "type": "example",
+        "body": "Davet: Would you like to come to my birthday party?\nKabul: Sure, I'd love to. / That sounds great!\nRet: Sorry, I can't. I have to study for my exam.\nÖzür: I'm sorry, I'm afraid I can't make it."
+      },
+      {
+        "type": "text",
+        "body": "Reddederken mutlaka bir **gerekçe** vermek kibarlıktır: 'I'd love to, but I have to visit my grandparents.'"
+      },
+      {
+        "type": "list",
+        "items": [
+          "a true friend: gerçek bir dost",
+          "trust someone: birine güvenmek",
+          "share secrets: sır paylaşmak",
+          "get on well with: iyi anlaşmak",
+          "keep promises: sözünü tutmak"
+        ]
+      },
+      {
+        "type": "tip",
+        "body": "LGS'de bu ünitede çoğunlukla bir diyalog verilip kişinin daveti kabul mü ret mi ettiği, ya da hangi gerekçeyi sunduğu sorulur. 'but' sözcüğünden sonrasına dikkat et."
+      },
+      {
+        "type": "video",
+        "youtubeId": "ehZriTybmd8",
+        "title": "Unit 1 · Friendship: Konu ve Kelimeler",
+        "channel": "Ms. Jasmin ELT",
+        "views": "307 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "mv_hIOaScSI",
+        "title": "Friendship",
+        "channel": "tonguç 8. Sınıf",
+        "views": "262 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "gmB-nKaQfZo",
+        "title": "Unit 1 · Friendship Soru Çözümü",
+        "channel": "Ms. Jasmin ELT",
+        "views": "87 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "q7EAy_6bfZA",
+        "title": "Unit 1 · Friendship Çıkmış Sorular",
+        "channel": "Ms. Jasmin ELT",
+        "views": "6 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "friendship",
+      "invitation",
+      "accept",
+      "refuse",
+      "apologize",
+      "sorry",
+      "davet",
+      "özür",
+      "arkadaşlık"
+    ]
+  },
+  {
+    "id": "ing-8-teen-life",
+    "subject": "ingilizce",
+    "unit": "Unit 2 · Teen Life",
+    "title": "Teen Life",
+    "outcomeCodes": [
+      "E8.2.SP1",
+      "E8.2.R1"
+    ],
+    "colorKey": "eng",
+    "summary": "Sevdiklerini ve sevmediklerini ifade etme, tercihler, gündelik alışkanlıklar.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Bu ünitede **beğeni ve tercih** bildiren ifadeleri kullanırsın. Beğeni fiillerinden sonra fiil genellikle **-ing** alır: 'I enjoy reading.'"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Çok seviyorum: I love / I adore / I'm crazy about",
+          "Seviyorum: I like / I enjoy / I'm into",
+          "Umursamıyorum: I don't mind",
+          "Sevmiyorum: I don't like / I dislike",
+          "Hiç sevmiyorum: I hate / I can't stand / I detest"
+        ]
+      },
+      {
+        "type": "example",
+        "body": "I prefer watching documentaries to watching cartoons.\n(Belgeseli çizgi filme tercih ederim.)\nShe can't stand waiting in long queues."
+      },
+      {
+        "type": "tip",
+        "body": "Tablo sorularında yüz ifadeleri (😍 🙂 😐 🙁) ya da 'very much / not at all' gibi derecelendirmeler verilir. Önce ifadenin derecesini belirle, sonra fiili eşleştir."
+      },
+      {
+        "type": "video",
+        "youtubeId": "GqawgplEVP8",
+        "title": "Unit 2 · Teen Life Kelimeler",
+        "channel": "ÜMİT CAN HOCAN",
+        "views": "223 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "tW8ZaZzQdYY",
+        "title": "Teen Life",
+        "channel": "tonguç 8. Sınıf",
+        "views": "73 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "YMI2MKuycew",
+        "title": "Unit 2 · Teen Life Konu Anlatımı ve Soru Çözümü",
+        "channel": "Sercanİgrek - English Teacher",
+        "views": "7 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "eN1YveqKdfo",
+        "title": "Unit 2 · Teen Life Yeni Nesil Soru Çözümü",
+        "channel": "Ms. Jasmin ELT",
+        "views": "6 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "teen life",
+      "like",
+      "dislike",
+      "prefer",
+      "can't stand",
+      "hate",
+      "enjoy",
+      "hobi",
+      "tercih"
+    ]
+  },
+  {
+    "id": "ing-8-kitchen",
+    "subject": "ingilizce",
+    "unit": "Unit 3 · In the Kitchen",
+    "title": "In the Kitchen",
+    "outcomeCodes": [
+      "E8.3.SP1",
+      "E8.3.R1"
+    ],
+    "colorKey": "eng",
+    "summary": "Bir yemeğin yapılışını sırasıyla anlatma, mutfak fiilleri.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Bu ünitede bir yemeğin yapılış sürecini **sıralama sözcükleri** ile anlatırsın."
+      },
+      {
+        "type": "example",
+        "body": "First, chop the onions.\nThen, fry them in olive oil.\nAfter that, add the tomatoes and stir.\nFinally, serve it hot."
+      },
+      {
+        "type": "list",
+        "items": [
+          "chop: doğramak",
+          "slice: dilimlemek",
+          "boil: haşlamak/kaynatmak",
+          "fry: kızartmak",
+          "mix / stir: karıştırmak",
+          "pour: dökmek",
+          "add: eklemek",
+          "bake: fırında pişirmek"
+        ]
+      },
+      {
+        "type": "text",
+        "body": "Süreçler edilgen yapıyla da anlatılabilir: 'The potatoes are boiled for 20 minutes.' (Patatesler 20 dakika haşlanır.)"
+      },
+      {
+        "type": "video",
+        "youtubeId": "55fkrSwcndQ",
+        "title": "Unit 3 · In the Kitchen",
+        "channel": "Ms. Jasmin ELT",
+        "views": "151 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "e0jFlP-OUxY",
+        "title": "In the Kitchen",
+        "channel": "tonguç 8. Sınıf",
+        "views": "41 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "PdpDks1bD54",
+        "title": "Unit 3 · In the Kitchen Yeni Nesil Sorular",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "26 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "UOWHXyqMW7U",
+        "title": "Unit 3 · In the Kitchen Hızlı Sorular",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "2 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "kitchen",
+      "recipe",
+      "first",
+      "then",
+      "after that",
+      "finally",
+      "boil",
+      "chop",
+      "mix",
+      "tarif",
+      "mutfak"
+    ]
+  },
+  {
+    "id": "ing-8-phone",
+    "subject": "ingilizce",
+    "unit": "Unit 4 · On the Phone",
+    "title": "On the Phone",
+    "outcomeCodes": [
+      "E8.4.SP1",
+      "E8.4.L1"
+    ],
+    "colorKey": "eng",
+    "summary": "Telefonda konuşma kalıpları, mesaj bırakma, plan yapma.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Bu ünitede telefon görüşmesi başlatma, birini isteme, bekletme ve **mesaj bırakma** kalıplarını öğrenirsin."
+      },
+      {
+        "type": "example",
+        "body": "Hello, can I speak to Ali, please?\nWho's calling, please?\nHold on, please. / Just a moment.\nI'm afraid he isn't here right now. Can I take a message?\nCould you tell him to call me back?"
+      },
+      {
+        "type": "list",
+        "items": [
+          "hang up: telefonu kapatmak",
+          "the line is busy: hat meşgul",
+          "call someone back: birini geri aramak",
+          "leave a message: mesaj bırakmak",
+          "make an arrangement: plan yapmak"
+        ]
+      },
+      {
+        "type": "tip",
+        "body": "Telefon diyaloglarında boş bırakılan yerin hemen öncesindeki ve sonrasındaki cümleye bak. 'Can I take a message?' sorusundan sonra genellikle bırakılacak mesaj gelir."
+      },
+      {
+        "type": "video",
+        "youtubeId": "ujwemL0FTo0",
+        "title": "Unit 4 · On the Phone: Kelimeler ve Konu",
+        "channel": "Ms. Jasmin ELT",
+        "views": "195 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "R6L2q0CWpVU",
+        "title": "On the Phone",
+        "channel": "tonguç 8. Sınıf",
+        "views": "79 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "aa-LMUMI2w0",
+        "title": "Unit 4 · On the Phone Yeni Nesil Sorular",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "23 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "0SVgogvOcWs",
+        "title": "Unit 4 · On the Phone Yeni Nesil Soru Çözümü",
+        "channel": "Ms. Jasmin ELT",
+        "views": "9 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "phone",
+      "call",
+      "hold on",
+      "leave a message",
+      "call back",
+      "speak to",
+      "telefon"
+    ]
+  },
+  {
+    "id": "ing-8-internet",
+    "subject": "ingilizce",
+    "unit": "Unit 5 · The Internet",
+    "title": "The Internet",
+    "outcomeCodes": [
+      "E8.5.SP1",
+      "E8.5.R1"
+    ],
+    "colorKey": "eng",
+    "summary": "İnternet kavramları, fikir belirtme, katılma ve katılmama.",
+    "sections": [
+      {
+        "type": "text",
+        "body": "Bu ünitede internet kullanımıyla ilgili sözcükleri ve bir fikre **katılma / katılmama** ifadelerini öğrenirsin."
+      },
+      {
+        "type": "list",
+        "items": [
+          "download: indirmek / upload: yüklemek",
+          "log in / sign up: giriş yapmak / kaydolmak",
+          "password: şifre",
+          "search engine: arama motoru",
+          "cyberbullying: siber zorbalık",
+          "share personal information: kişisel bilgi paylaşmak"
+        ]
+      },
+      {
+        "type": "example",
+        "body": "Katılma: I agree with you. / Absolutely! / You're right.\nKatılmama: I don't agree. / I'm not sure about that.\nFikir: In my opinion, ... / I think ..."
+      },
+      {
+        "type": "tip",
+        "body": "İnternet güvenliği sorularında doğru davranış neredeyse her zaman şudur: şifreni paylaşma, tanımadığın kişilere kişisel bilgi verme ve şüpheli bağlantılara tıklama."
+      },
+      {
+        "type": "video",
+        "youtubeId": "S4oSHtKd2tI",
+        "title": "Unit 5 · The Internet Kelimeler",
+        "channel": "ÜMİT CAN HOCAN",
+        "views": "182 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "vrkS-gupZSw",
+        "title": "Unit 5 · The Internet",
+        "channel": "Ms. Jasmin ELT",
+        "views": "120 B",
+        "kind": "anlatim",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "FijpPc1M_rQ",
+        "title": "Unit 5 · The Internet Yeni Nesil Sorular",
+        "channel": "Hız Yayınları Ortaokul",
+        "views": "8 B",
+        "kind": "soru",
+        "approved": true
+      },
+      {
+        "type": "video",
+        "youtubeId": "d9ug8dfIVxM",
+        "title": "Unit 5 · The Internet Soru Çözümü",
+        "channel": "Sercanİgrek - English Teacher",
+        "views": "3 B",
+        "kind": "soru",
+        "approved": true
+      }
+    ],
+    "source": "ozgun",
+    "status": "published",
+    "keywords": [
+      "internet",
+      "download",
+      "upload",
+      "password",
+      "log in",
+      "agree",
+      "disagree",
+      "online",
+      "safe",
+      "güvenli internet"
+    ]
+  }
+]

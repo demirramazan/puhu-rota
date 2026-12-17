@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_bg">#2B2950</color>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/win_bg</item>
+        <item name="android:statusBarColor">#2B2950</item>
+        <item name="android:navigationBarColor">#F2F1EC</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <color name="win_bg">#F2F1EC</color>
+</resources>

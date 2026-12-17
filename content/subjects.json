@@ -1,0 +1,87 @@
+{
+  "subjects": [
+    {
+      "key": "turkce",
+      "name": "Türkçe",
+      "short": "Türkçe",
+      "colorKey": "tr",
+      "ico": "Aa",
+      "session": "sozel",
+      "lgsCount": 20,
+      "code": "trk"
+    },
+    {
+      "key": "inkilap",
+      "name": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "short": "İnkılap",
+      "colorKey": "hist",
+      "ico": "☾",
+      "session": "sozel",
+      "lgsCount": 10,
+      "code": "ink"
+    },
+    {
+      "key": "din",
+      "name": "Din Kültürü ve Ahlak Bilgisi",
+      "short": "Din Kültürü",
+      "colorKey": "rel",
+      "ico": "◈",
+      "session": "sozel",
+      "lgsCount": 10,
+      "code": "din"
+    },
+    {
+      "key": "ingilizce",
+      "name": "İngilizce",
+      "short": "İngilizce",
+      "colorKey": "eng",
+      "ico": "En",
+      "session": "sozel",
+      "lgsCount": 10,
+      "code": "ing"
+    },
+    {
+      "key": "matematik",
+      "name": "Matematik",
+      "short": "Matematik",
+      "colorKey": "math",
+      "ico": "π",
+      "session": "sayisal",
+      "lgsCount": 20,
+      "code": "mat"
+    },
+    {
+      "key": "fen",
+      "name": "Fen Bilimleri",
+      "short": "Fen",
+      "colorKey": "sci",
+      "ico": "⚛",
+      "session": "sayisal",
+      "lgsCount": 20,
+      "code": "fen"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "sozel",
+      "title": "Sözel Oturum",
+      "durationMinutes": 75,
+      "subjects": [
+        "turkce",
+        "inkilap",
+        "din",
+        "ingilizce"
+      ]
+    },
+    {
+      "name": "sayisal",
+      "title": "Sayısal Oturum",
+      "durationMinutes": 80,
+      "subjects": [
+        "matematik",
+        "fen"
+      ]
+    }
+  ],
+  "wrongPenaltyRatio": 3
+}

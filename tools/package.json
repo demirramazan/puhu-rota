@@ -1,0 +1,15 @@
+{
+  "name": "puhu-rota-tools",
+  "private": true,
+  "description": "Puhu Rota araçları: geliştirme sunucusu, içerik denetimi, dışa aktarma, web kodunu küçültme ve yayın öncesi kişisel bilgi taraması",
+  "scripts": {
+    "serve": "node serve.js www 5200",
+    "check": "node release-check.js",
+    "videos": "node check-videos.js",
+    "meb": "node check-meb.js",
+    "export": "node export-content.js"
+  },
+  "devDependencies": {
+    "terser": "^5.36.0"
+  }
+}
