@@ -179,18 +179,7 @@ Sürüm (release) derlemesi web kodunu küçültür ve önce yayın taramasını
 ## İçerik ekleme
 
 - **Soru:** ilgili ders dosyasında `R.q(konuId, zorluk, kök, [4 şık], doğruŞık, açıklama)`. Doğru şık otomatik olarak dengeli bir konuma taşınır; açıklamada şık harfi yazmayın.
-- **Özgün deneme:** `var D = R.mock({id, title, desc}); D.q(konuId, zorluk, kök, [4 şık], doğruŞık, [adımlar], taktik, {passage})`. Dosyayı `index.html` ve `tools/load-content.js` listesine ekleyin. Deneme soruları konu testlerine ve rastgele denemelere karışmaz.
 - Her değişiklikten sonra `node tools/export-content.js` çalıştırın.
-
-## Kapalı özellikler
-
-Kodda hazır ama şu an kullanıcıya görünmeyen iki bölüm var:
-
-- **Puhu özgün denemeleri** (`www/js/data-deneme-1.js`, `data-deneme-2.js`): LGS dağılımında 90'ar özgün soru; her sorunun adım adım video çözümü ve sınav taktiği var. Açmak için `www/js/exam.js` içinde `MOCKS_VISIBLE = true` yapın. Yayından önce bir öğretmenin kontrolünden geçmelidir.
-- **Puhu Rota Plus** (`www/js/plus.js`, `Plus.java`): Google Play Billing ile tek seferlik uygulama içi ürün (`rota_plus`). Açmak için `plus.js` içinde `ENABLED = true` yapın.
-  - Kilitlemek için `A.plus.require("denemeler", cb)`, durumu sorgulamak için `A.plus.has()` kullanılır. Kapalıyken her şey herkese açıktır.
-  - Debug sürümde Plus ekranının altında sahte satın alma olaylarıyla test paneli vardır; ödeme yapılmaz.
-  - Gerçek ödemeye geçmek için: Play Console'da ödeme profili oluşturun; uygulamayı dahili test kanalına yükleyin; `rota_plus` ürününü oluşturun; lisans test hesaplarını ekleyin. Kullanıcı sayısı artınca satın almayı bir sunucuda Google Play Developer API ile doğrulayın.
 
 ## Tanıtım videosu
 
@@ -200,17 +189,9 @@ Hazır video `store/puhu-rota-tanitim.mp4` dosyasında; senaryo ve mağaza adım
 3. `node stills.js 3.6,10.5` ile belirli saniyeleri kontrol edin.
 4. `node rec.js enc` ile videoyu kodlayın; çıktı `tools/promo/out/puhu-rota-tanitim.mp4`.
 
-## Yayın öncesi yapılacaklar
-
-- Konu anlatımları, sorular ve kazanım kodları bir öğretmen tarafından kontrol edilmeli.
-- LGS 2027 tarihi MEB takviminde açıklanınca `A.DEFAULT_EXAM_DATE` (`www/js/core.js`) güncellenmeli. Şimdiki değer tahminidir: 13 Haziran 2027.
-- Uygulamanın kendi Play Store yükleme anahtarı oluşturulmalı.
-- Mağaza görselleri ve gizlilik politikası hazırlanmalı; Play Console Veri Güvenliği formu doldurulmalı.
-- MEB'in kullanım koşulları kontrol edilmeli. 2018 ve 2019 LGS kitapçıklarının resmî bağlantısı bulunamadığı için eklenmedi.
-
 ## Telif ve kaynaklar
 
-- Konu anlatımları, sorular ve özgün denemeler Puhu Rota'ya özgüdür.
+- Konu anlatımları ve sorular Puhu Rota'ya özgüdür.
 - LGS kitapçıklarının ve cevap anahtarlarının telif hakkı MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü'ne aittir. Uygulama bunları kopyalamaz, MEB'in resmî adresinden açar.
 - Videolar YouTube'daki sahiplerine aittir ve YouTube'un resmî oynatıcısıyla gösterilir.
 - Tahmini puan kaynakları:
