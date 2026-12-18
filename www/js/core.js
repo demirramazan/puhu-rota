@@ -43,7 +43,10 @@
       examDate: p.examDate || A.DEFAULT_EXAM_DATE, createdAt: new Date().toISOString(), parentPin: "", progress: newProgress() };
   }
   // LGS tarihi her yıl MEB takviminde açıklanır; öğrenci profilinden değiştirebilir.
+  // LGS 2027 merkezî sınavı: MEB 2027 Sınav Uygulama Takvimi'ne göre 13 Haziran 2027 Pazar (resmî).
+  // Yeni yılın tarihi açıklanınca bu iki satır güncellenir; resmî değilse EXAM_DATE_OFFICIAL = false yapılır.
   A.DEFAULT_EXAM_DATE = "2027-06-13";
+  A.EXAM_DATE_OFFICIAL = true;
 
   var db;
   function load() {

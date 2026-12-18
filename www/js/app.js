@@ -50,7 +50,7 @@
   function examDateLabel() {
     var P = A.P(), d = (P && P.examDate) || A.DEFAULT_EXAM_DATE, p = d.split("-");
     var ay = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"][+p[1] - 1];
-    return +p[2] + " " + ay + " " + p[0] + (d === A.DEFAULT_EXAM_DATE ? " (tahmini)" : "");
+    return +p[2] + " " + ay + " " + p[0] + (d === A.DEFAULT_EXAM_DATE && !A.EXAM_DATE_OFFICIAL ? " (tahmini)" : "");
   }
   A.examDateLabel = examDateLabel;
   function dailyReading() {
@@ -94,7 +94,7 @@
       title = "Hangi derslerde zorlanıyorsun?"; lead = "Rotan önce bu derslerdeki konuları önerecek. Birden fazla seçebilirsin.";
       body = '<div class="chips">' + R.subjects.map(function (S) { var on = d.weakSubjects.indexOf(S.key) >= 0; return '<button class="chip ' + (on ? "on" : "") + '" style="--c:' + R.color(S.key) + '" data-act="obWeak" data-k="' + S.key + '" aria-pressed="' + on + '">' + subjIco(S.key, 22) + h(S.short) + "</button>"; }).join("") + "</div>";
     } else if (s === 5) {
-      title = "Sınav tarihi"; lead = "LGS tarihi her yıl MEB tarafından açıklanır. Açıklanınca buradan ya da Profil'den güncelleyebilirsin.";
+      title = "Sınav tarihi"; lead = A.EXAM_DATE_OFFICIAL ? "MEB, LGS'nin tarihini açıkladı. Tarih değişirse Profil'den güncelleyebilirsin." : "LGS tarihi her yıl MEB tarafından açıklanır. Açıklanınca buradan ya da Profil'den güncelleyebilirsin.";
       next = "Rotamı başlat";
       body = '<div class="field"><label for="ob-date">LGS tarihi</label><input id="ob-date" type="date" value="' + h(d.examDate) + '"></div>' +
         '<div class="card">' + '<div class="row">' + Mascot.owl({ mood: "cheer", color: d.avatar.color, acc: d.avatar.acc }).replace('class="owl', 'style="width:70px" class="owl') +
@@ -457,7 +457,7 @@
       '<div class="field"><label for="ob-school">Hedef lise</label><input id="ob-school" maxlength="40" value="' + h(d.school) + '"></div>' +
       '<div class="field"><label for="ob-net">Hedef net: <b id="ob-net-v">' + d.targetNet + '</b></label><input id="ob-net" class="range" type="range" min="20" max="90" value="' + d.targetNet + '" data-input="netLive"></div>' + goalFields(d, "ep") +
       '<div class="field"><label>Zorlandığın dersler</label><div class="chips">' + R.subjects.map(function (S) { var on = d.weakSubjects.indexOf(S.key) >= 0; return '<button class="chip ' + (on ? "on" : "") + '" style="--c:' + R.color(S.key) + '" data-act="epWeak" data-k="' + S.key + '" aria-pressed="' + on + '">' + h(S.short) + "</button>"; }).join("") + "</div></div>" +
-      '<div class="field"><label for="ob-date">LGS tarihi</label><input id="ob-date" type="date" value="' + h(d.examDate) + '"><small class="muted">MEB takvimi açıklanınca güncelle. Varsayılan tarih tahminidir.</small></div>' +
+      '<div class="field"><label for="ob-date">LGS tarihi</label><input id="ob-date" type="date" value="' + h(d.examDate) + '"><small class="muted">' + (A.EXAM_DATE_OFFICIAL ? "Varsayılan tarih MEB'in açıkladığı LGS tarihidir." : "MEB takvimi açıklanınca güncelle. Varsayılan tarih tahminidir.") + '</small></div>' +
       '</div><button class="btn block" style="margin-top:14px" data-act="epSave">Kaydet</button></div></main>' };
   };
   function epSet(fn) { var c = A.cur(); obRead(c); fn(c.d); A.render(); }
@@ -576,7 +576,8 @@
       '<h3>MEB geçmiş sınavları</h3><p class="ls-text">2020-2026 LGS kitapçıkları ve MEB örnek soru paketleri <b>MEB\'in resmî adresinden</b> açılır; uygulama soruları kopyalamaz. Kitapçıkların telif hakkı MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü\'ne aittir. Uygulamada yalnızca MEB\'in kamuya açıkladığı cevap anahtarları bulunur ve optik formu puanlamak için kullanılır.</p>' +
       '<div class="row wrap"><button class="btn ghost sm" data-act="open" data-u="https://www.meb.gov.tr/">meb.gov.tr</button><button class="btn ghost sm" data-act="open" data-u="https://odsgm.meb.gov.tr/">odsgm.meb.gov.tr</button></div>' +
       '<h3>Videolar</h3><p class="ls-text">Videolar YouTube\'un resmî gömülü oynatıcısıyla (youtube-nocookie.com) oynatılır; indirme veya reklam atlama yapılmaz. Tüm haklar video sahiplerine aittir. Konu başına YouTube\'da en çok izlenen 8. sınıf anlatımları seçilmiştir.</p>' +
-      '<h3>Gizlilik</h3><p class="ls-text">Profil ve ilerleme bilgileri yalnızca bu cihazda saklanır. Uygulama reklam ve izleme aracı içermez.</p>' +
+      '<h3>Gizlilik</h3><p class="ls-text">Profil ve ilerleme bilgileri yalnızca bu cihazda saklanır; hiçbir yere gönderilmez. Uygulamada reklam, hesap ve izleme aracı yoktur. Challenge sonucunu paylaşmak isteğe bağlıdır; mesajı hangi uygulamayla kime göndereceğini sen seçersin. Ayrıntılı gizlilik politikası: <b>demirramazan.github.io/puhu-rota/gizlilik.html</b></p>' +
+      '<h3>Bağımsız uygulama</h3><p class="ls-text">Puhu Rota bağımsız bir eğitim uygulamasıdır; Millî Eğitim Bakanlığıyla resmî bir bağlantısı yoktur.</p>' +
       '<h3>Net hesabı</h3><p class="ls-text">LGS\'de 3 yanlış 1 doğruyu götürür: <b>Net = Doğru − Yanlış ÷ 3</b>. Sözel oturum 75 dakika (Türkçe 20, İnkılap 10, Din Kültürü 10, İngilizce 10), sayısal oturum 80 dakikadır (Matematik 20, Fen 20).</p></div></div></main>';
   };
 })();

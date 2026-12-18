@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Puhu Rota mağaza görseli</title>
+<style>
+  html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; font-family: "Segoe UI", "Nunito", system-ui, sans-serif; }
+  #bg { position: absolute; inset: 0; background: linear-gradient(160deg, var(--a, #4F46E5), var(--b, #1E1B4B)); }
+  #bg i { position: absolute; border-radius: 50%; background: rgba(255,255,255,.08); }
+  #bg s { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #FFD166; opacity: .8; }
+  #cap { position: absolute; top: 38px; left: 26px; right: 26px; text-align: center; color: #fff; }
+  #cap h1 { margin: 0; font-size: 32px; font-weight: 900; line-height: 1.15; letter-spacing: -.3px; text-shadow: 0 2px 10px rgba(0,0,0,.22); }
+  #cap p { margin: 10px 0 0; font-size: 17px; font-weight: 600; opacity: .95; }
+  #phone { position: absolute; left: 50%; top: 150px; width: 375px; height: 752px; padding: 11px; border-radius: 48px; background: #16161d;
+           transform: translateX(-50%) scale(.985); transform-origin: top center; box-shadow: 0 28px 60px rgba(10,6,40,.45), inset 0 0 0 2px #2d2d38; }
+  #screen { position: relative; width: 375px; height: 752px; border-radius: 38px; overflow: hidden; background: #F2F1EC; }
+  #screen iframe { width: 375px; height: 752px; border: 0; display: block; }
+  #status svg { vertical-align: middle; margin-left: 4px; }
+  #status { position: absolute; top: 0; left: 0; right: 0; height: 30px; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 26px 0 30px; color: #fff; font-size: 13px; font-weight: 700; pointer-events: none; }
+  #notch { position: absolute; top: 9px; left: 50%; width: 92px; height: 22px; margin-left: -46px; border-radius: 12px; background: #16161d; }
+</style>
+</head>
+<body>
+<div id="bg"><i style="width:340px;height:340px;left:-120px;top:-110px"></i><i style="width:260px;height:260px;right:-90px;top:420px"></i><i style="width:180px;height:180px;left:-60px;bottom:-40px"></i>
+  <s style="left:40px;top:120px"></s><s style="left:470px;top:60px"></s><s style="left:500px;top:300px"></s><s style="left:24px;top:520px"></s><s style="left:505px;top:760px"></s></div>
+<div id="cap"><h1 id="h"></h1><p id="p"></p></div>
+<div id="phone"><div id="screen"><iframe id="app" title="Puhu Rota"></iframe><div id="status"><span>09:41</span><span><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg> <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".7"/><rect x="2" y="2" width="17" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="2" height="4" rx="1" fill="currentColor" opacity=".7"/></svg></span></div><div id="notch"></div></div></div>
+<script>
+"use strict";
+const sl = ms => new Promise(r => setTimeout(r, ms));
+const frame = () => document.getElementById("app");
+
+// Mağaza görsellerinde dolu görünen örnek öğrenci (gerçek kişi değil)
+function seed(w) {
+  const A = w.App, R = w.ROTA, db = A.db();
+  db.device.theme = "light"; db.device.sound = false; db.device.haptics = false;
+  const p = A.createProfile({ name: "Elif", targetNet: 75, dailyQuestions: 20, studyDays: 6, avatar: { color: "gece", acc: "kep" } });
+  const pr = p.progress, t = A.today();
+  pr.streakDays = 12; pr.bestStreak = 12; pr.xp = 1340; pr.lastActiveDate = t; pr.answered = 846; pr.correct = 652;
+  for (let i = 0; i < 28; i++) { const d = A.addDays(t, -i); pr.history[d] = { q: 15 + ((i * 7) % 19), c: 11 + ((i * 5) % 13), xp: 40 }; }
+  R.topics.forEach((x, i) => {
+    pr.topicProgress[x.id] = { correct: 5 + (i * 7) % 20, wrong: 1 + (i * 3) % 7, lastStudiedAt: new Date().toISOString() };
+    if (i % 3 !== 2) pr.readTopics[x.id] = A.addDays(t, -(i % 9));
+  });
+  pr.exams = [52.33, 58.67, 61.0, 66.33, 71.67].map((n, i) => ({ title: "LGS Denemesi", date: A.addDays(t, -(5 - i) * 6), net: n, kind: "full", full: true, perSubject: {} }));
+  pr.badges = ["ilk-adim"];
+  // Challenge: bugün çözülmüş + arkadaş sıralaması (örnek takma adlar)
+  const ids = A.challenge.dailySet(t);
+  pr.ch = { days: {}, best: { time: 1480, survival: 17 }, streak: 5, lastDay: t, freezeWeek: "", recent: [], conq: {}, boss: {},
+    board: { [t]: { "AYŞE": { score: 1590, at: t }, "MERT": { score: 1720, at: t }, "ZEYNEP": { score: 1310, at: t }, "EMRE": { score: 980, at: t } } } };
+  R.topics.forEach((x, i) => { if (i % 5 === 0) pr.ch.conq[x.id] = A.addDays(t, -i); });
+  pr.ch.days[t] = { score: 1650, correct: 9, sec: 412, ids: ids, times: ids.map(() => 40), code: A.challenge.makeCode(t, 1650, "Elif") };
+  A.markTask && A.ensureDay && A.ensureDay();
+  A.save();
+}
+
+async function load(first) {
+  if (first) localStorage.clear();
+  const f = frame();
+  await new Promise(r => { f.onload = r; f.src = "/app/index.html?t=" + Date.now(); });
+  await sl(700);
+  const w = f.contentWindow;
+  w.speechSynthesis && (w.speechSynthesis.speak = () => {});
+  if (!w.App.P()) { seed(w); f.src = "/app/index.html?t=" + Date.now(); await new Promise(r => { f.onload = r; }); await sl(700); }
+  const w2 = f.contentWindow;
+  w2.document.documentElement.style.setProperty("--sat", "30px");
+  w2.speechSynthesis && (w2.speechSynthesis.speak = () => {});
+  // Selamlama saate göre değişir; görsellerde gündüz görünsün
+  w2.Date.prototype.getHours = function () { return 16; };
+  w2.App.reset({ name: "home" }); await sl(300);
+  return w2;
+}
+const q = (w, s) => w.document.querySelector(s);
+
+const SHOTS = [
+  { n: "01-ana-sayfa", a: "#6D5BF0", b: "#1E1B4B", h: "LGS'ye kendi rotanla hazırlan", p: "Günlük görevler · seri · hedef net",
+    run: async w => { } },
+  { n: "02-puhu-anlatiyor", a: "#0EA5A4", b: "#1E1B4B", h: "Puhu tahtada anlatıyor ✍️", p: "Konuşarak anlatım, adım adım çözüm",
+    run: async w => {
+      w.App.lesson.start("mat-8-ustlu-ifadeler"); await sl(1200);
+      const b = [...w.document.querySelectorAll("[data-act=lvJump]")].find(x => /Örnek/.test(x.textContent)); if (b) b.click();
+      await sl(9000);
+    } },
+  { n: "03-rotam", a: "#4F46E5", b: "#0F172A", h: "Konu konu ilerle", p: "Çalıştığın ve fethettiğin konular haritada",
+    run: async w => { w.App.tab("rota"); await sl(800); const s = [...w.document.querySelectorAll("h2, h3, .sec")].find(x => /Konu haritası/.test(x.textContent)); if (s) w.scrollTo(0, s.getBoundingClientRect().top + w.scrollY - 115); } },
+  { n: "04-deneme-sonucu", a: "#2563EB", b: "#1E1B4B", h: "Netini ve puanını gör", p: "MEB formülüyle tahmini LGS puanı",
+    run: async w => {
+      const A = w.App, R = w.ROTA;
+      const per = { turkce: [17, 2, 1], inkilap: [9, 1, 0], din: [9, 0, 1], ingilizce: [8, 1, 1], matematik: [15, 3, 2], fen: [17, 2, 1] }, ps = {};
+      let d = 0, y = 0, b = 0;
+      Object.keys(per).forEach(k => { const [dd, yy, bb] = per[k], n = dd + yy + bb; ps[k] = { d: dd, y: yy, b: bb, n: n, net: Math.round((dd - yy / 3) * 100) / 100, sec: n * (k === "matematik" || k === "fen" ? 112 : 70) }; d += dd; y += yy; b += bb; });
+      const net = Math.round((d - y / 3) * 100) / 100, topics = {};
+      R.topics.filter(t => t.subject === "matematik").slice(0, 3).forEach((t, i) => topics[t.id] = 3 - i);
+      A.go({ name: "examResult", exam: true, rec: { title: "LGS Denemesi", date: A.today(), kind: "full", full: true, net: net, maxNet: 90, d: d, y: y, b: b, perSubject: ps }, res: [], topics: topics, target: 75 });
+      await sl(900); w.scrollTo(0, 0);
+    } },
+  { n: "05-challenge", a: "#F97316", b: "#7C2D12", h: "Günün Challenge'ı 🔥", p: "Arkadaşlarınla yarış, kodla sıralamaya gir",
+    run: async w => { w.App.go({ name: "challenge" }); w.document.querySelectorAll(".nav button, nav button").forEach(b => b.classList.remove("on")); await sl(800); const s = q(w, ".ch-board"); if (s) w.scrollTo(0, q(w, ".ch-day").getBoundingClientRect().top + w.scrollY - 150); } },
+  { n: "06-puhuya-sor", a: "#7C3AED", b: "#1E1B4B", h: "Takıldığın yeri sor 💬", p: "Puhu konu bilgisinden cevaplar, internet gerekmez",
+    run: async w => { w.App.go({ name: "ask" }); await sl(600); w.App.act.askSugg({ q: "Üslü ifadelerde çarpma nasıl yapılır?" }); await sl(2600); w.scrollTo(0, 0); } },
+  { n: "07-meb-sinavlari", a: "#0F766E", b: "#0F172A", h: "Gerçek LGS kitapçıkları", p: "MEB'in 2020–2026 sınavları, optik formla",
+    run: async w => { w.App.go({ name: "exams" }); await sl(800); const s = [...w.document.querySelectorAll(".sec, h2, h3")].find(x => /MEB geçmiş/.test(x.textContent)); if (s) w.scrollTo(0, s.getBoundingClientRect().top + w.scrollY - 105); } }
+];
+
+window.SHOT_NAMES = SHOTS.map(s => s.n);
+let loadedOnce = false;
+window.shot = async function (i) {
+  const S = SHOTS[i];
+  document.documentElement.style.setProperty("--a", S.a);
+  document.documentElement.style.setProperty("--b", S.b);
+  document.getElementById("h").textContent = S.h;
+  document.getElementById("p").textContent = S.p;
+  const w = await load(!loadedOnce); loadedOnce = true;
+  await S.run(w);
+  await sl(500);
+  window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
+  await sl(100);
+  return "ok " + i;
+};
+</script>
+</body>
+</html>

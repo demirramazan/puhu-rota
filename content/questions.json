@@ -2765,7 +2765,7 @@
       }
     ],
     "correctKey": "B",
-    "explanation": "'Sağlıklı kalmak amacıyla yürüyor' denebilir; yürümenin amacı belirtildiği için amaç-sonuçtur. A ve D neden-sonuç cümlesidir.",
+    "explanation": "'Sağlıklı kalmak amacıyla yürüyor' denebilir; yürümenin amacı belirtildiği için amaç-sonuçtur. 'Buz tuttuğu için' ve 'yorulduğundan' ifadeleri ise neden bildirir; o cümleler neden-sonuçtur.",
     "imageUrl": null,
     "source": {
       "type": "ozgun",
@@ -3136,7 +3136,7 @@
       }
     ],
     "correctKey": "C",
-    "explanation": "B'de 'uyudu' çekimli fiildir, başka fiilimsi yoktur. A'da 'gülerek', C'de 'okunacak', D'de 'koşmak' fiilimsidir.",
+    "explanation": "'Akşam erkenden uyudu.' cümlesinde 'uyudu' çekimli fiildir, başka fiilimsi yoktur. Diğer cümlelerdeki 'gülerek' (zarf-fiil), 'okunacak' (sıfat-fiil) ve 'koşmak' (isim-fiil) fiilimsidir.",
     "imageUrl": null,
     "source": {
       "type": "ozgun",
@@ -3281,7 +3281,7 @@
       }
     ],
     "correctKey": "A",
-    "explanation": "'Sen de' bağlaçtır, ayrı yazılmalıdır: 'Bu kitabı sen de okumalısın.' A'daki 'sınavda' hâl ekidir ve bitişik yazılır; 'da' ise bağlaçtır.",
+    "explanation": "'Sen de' bağlaçtır, ayrı yazılmalıdır: 'Bu kitabı sen de okumalısın.' 'Sınavda da başarılı oldu.' cümlesindeki 'sınavda' bulunma hâl ekini alır ve bitişik yazılır; ondan sonra gelen 'da' ise bağlaçtır ve ayrı yazılmıştır.",
     "imageUrl": null,
     "source": {
       "type": "ozgun",

@@ -28,3 +28,6 @@ tools/node_modules/
 # Derlenmiş paketler
 *.apk
 *.aab
+
+# Öğretmen kontrol paketi (tools/ogretmen-paketi.js çıktısı)
+ogretmen-kontrol/

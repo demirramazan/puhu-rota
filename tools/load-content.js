@@ -1,6 +1,7 @@
 /* www/js altındaki içerik dosyalarını tarayıcı olmadan yükler (Node). */
 const fs = require("fs"), path = require("path"), vm = require("vm");
-module.exports = function loadContent() {
+// opts.onQuestion(q, orijinalŞıklar, orijinalDoğruŞık): her soru eklendiğinde çağrılır (denetim araçları için).
+module.exports = function loadContent(opts) {
   const dir = path.join(__dirname, "..", "www", "js");
   const ctx = { window: {}, console };
   ctx.window.window = ctx.window;
@@ -10,6 +11,10 @@ module.exports = function loadContent() {
   for (const f of files) {
     const p = path.join(dir, f);
     if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, "utf8"), ctx, { filename: f });
+    if (f === "content.js" && opts && opts.onQuestion) {
+      const R = ctx.window.ROTA, orig = R.q;
+      R.q = function (t, d, stem, options, correctKey) { const q = orig.apply(this, arguments); opts.onQuestion(q, options.slice(), correctKey, f); return q; };
+    }
   }
   return ctx.window.ROTA;
 };

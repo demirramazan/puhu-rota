@@ -29,6 +29,7 @@ Puhu adlı baykuş öğrencinin hedef netine göre her gün küçük bir rota ç
 - Profil ve ilerleme yalnızca cihazda saklanır (WebView `localStorage`). Widget verisi de cihazdadır.
 - Sıralama sunucu kullanmaz: öğrenci kendi sonucunu kendi seçtiği uygulamayla paylaşır; arkadaşlarının kodları telefonunda karşılaştırılır.
 - İnternet yalnızca şunlar için kullanılır: YouTube videoları (youtube-nocookie oynatıcısı), MEB'in resmî PDF kitapçıkları, telefonun sesli okuma motoru ve Google Play uygulama içi güncellemesi.
+- Gizlilik politikası: [`docs/gizlilik.html`](docs/gizlilik.html) (KVKK aydınlatma metni dahil).
 
 ---
 
@@ -153,16 +154,21 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; cd Puhu-Rota-And
 Sürüm (release) derlemesi web kodunu küçültür ve önce yayın taramasını çalıştırır:
 1. `tools` klasöründe bir kez `npm install` çalıştırın.
 2. `Puhu-Rota-Android/keystore.properties.example` dosyasını `keystore.properties` olarak kopyalayıp **bu uygulama için oluşturulmuş** yükleme anahtarının bilgilerini yazın. Anahtar dosyaları (`keystore.properties`, `*.jks`) git'e girmez.
+3. `Puhu-Rota-Android` klasöründe `.\gradlew.bat bundleRelease`. Çıktı: `app/build/outputs/bundle/release/app-release.aab`.
+
+Play Console'da doldurulacak her şey (mağaza metinleri, veri güvenliği, içerik derecelendirmesi, yayın sırası) [`PLAY-STORE.md`](PLAY-STORE.md) dosyasındadır.
 
 ### Denetim komutları
 
 | Komut | Ne yapar |
 |---|---|
-| `node tools/export-content.js` | İçeriği `content/*.json` olarak dışa aktarır ve denetler (kimlikler, şıklar, cevap dağılımı). |
+| `node tools/export-content.js` | İçeriği `content/*.json` olarak dışa aktarır ve denetler (kimlikler, şıklar, cevap dağılımı; doğru şıkkı yer değiştiren sorunun açıklamasında şık harfi geçiyorsa uyarır). |
+| `node tools/ogretmen-paketi.js` | Ders ders öğretmen kontrol dosyaları üretir (`ogretmen-kontrol/*.html`, git'e girmez): her soru, öğrencinin göreceği şık sırası, doğru cevap, açıklama ve işaretlenecek kutular. Tarayıcıda açıp PDF olarak yazdırılabilir. |
 | `node tools/check-videos.js` | Video ve oynatma listesi kimliklerini YouTube oEmbed ile doğrular. |
 | `node tools/check-meb.js` | MEB kitapçık adreslerini ve cevap anahtarlarını denetler. |
 | `node tools/release-check.js` | Yayın öncesi kişisel bilgi ve gizli anahtar taraması. |
 | `node tools/gen-icon.js` | Uygulama simgesini yeniden üretir (`res/drawable/ic_bg_art.xml`, `ic_fg.xml`). |
+| `node tools/store-shots.js` | Play Store simgesi (512), öne çıkan görsel (1024×500) ve 7 ekran görüntüsü (1080×1920) üretir → `Puhu-Rota-Android/store/`. |
 
 ## Klasörler
 
@@ -174,7 +180,9 @@ Sürüm (release) derlemesi web kodunu küçültür ve önce yayın taramasını
 | `tools/` | Geliştirme ve denetim araçları; `tools/promo/` tanıtım videosu üreticisi |
 | `docs/data-formats.md` | Ortak JSON formatları |
 | `content/` | `export-content.js` çıktısı (JSON) |
-| `store/` | Tanıtım videosu ve mağaza metinleri |
+| `store/` | Tanıtım videosu |
+| `Puhu-Rota-Android/store/` | Play Store simgesi, öne çıkan görsel ve ekran görüntüleri |
+| `docs/gizlilik.html` | Gizlilik politikası (GitHub Pages ile yayınlanır) |
 
 ## İçerik ekleme
 

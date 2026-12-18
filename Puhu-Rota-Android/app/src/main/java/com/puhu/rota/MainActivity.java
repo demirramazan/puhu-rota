@@ -189,6 +189,15 @@ public class MainActivity extends Activity {
         web.loadUrl(START);
     }
 
+    // ---------- Eski Android sürümleri (yalnızca SDK kontrolünün "else" kolunda çağrılır) ----------
+    /** Android 11 ve öncesi: VibratorManager yok. */
+    @SuppressWarnings("deprecation")
+    private android.os.Vibrator legacyVibrator() { return (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE); }
+
+    /** Android 10 ve öncesi: gezinme çubuğu rengi doğrudan verilir. */
+    @SuppressWarnings("deprecation")
+    private void legacyNavBarColor(int color) { getWindow().setNavigationBarColor(color); }
+
     // ---------- Ana ekran widget'ı ----------
     private volatile String pendingOpen;
 
@@ -213,7 +222,7 @@ public class MainActivity extends Activity {
     private void initTts(final String engine) {
         TextToSpeech.OnInitListener l = status -> {
             if (tts == null) return;
-            int r = status == TextToSpeech.SUCCESS ? tts.setLanguage(new Locale("tr", "TR")) : TextToSpeech.LANG_NOT_SUPPORTED;
+            int r = status == TextToSpeech.SUCCESS ? tts.setLanguage(Locale.forLanguageTag("tr-TR")) : TextToSpeech.LANG_NOT_SUPPORTED;
             ttsReady = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
             if (!ttsReady && engine != null) { tts.shutdown(); tts = null; initTts(null); return; }
             if (ttsReady) { tts.setSpeechRate(speechRate); tts.setPitch(1.0f); pickVoice(prefs.getString("voice", "")); listenTts(); }
@@ -240,7 +249,8 @@ public class MainActivity extends Activity {
             }
             @Override public void onStart(String id) { if (id != null && id.equals("g" + uttGen + "p1")) callJs("window.onTtsState&&onTtsState('start')"); }
             @Override public void onDone(String id) { if (id != null && id.equals(lastUtt)) callJs("window.onTtsState&&onTtsState('done')"); }
-            @Override public void onError(String id) { onError(id, TextToSpeech.ERROR); }
+            // Soyut olduğu için yazılmak zorunda; yeni Android sürümleri aşağıdaki onError(id, code)'u çağırır
+            @SuppressWarnings("deprecation") @Override public void onError(String id) { onError(id, TextToSpeech.ERROR); }
             @Override public void onError(String id, int code) {
                 if (id == null || !id.startsWith("g" + uttGen + "p")) return; // eski okumaya ait
                 // İnternetli ses takılırsa (bağlantı zayıf) telefondaki sese geçip aynı cümleyi bir kez daha oku
@@ -336,7 +346,7 @@ public class MainActivity extends Activity {
         if ("en".equals(lang)) { pickEnglishVoice(); englishMode = true; }
         else if (englishMode) {
             // İngilizce okumadan sonra Türkçe sese geri dön
-            englishMode = false; tts.setLanguage(new Locale("tr", "TR")); pickVoice(prefs.getString("voice", ""));
+            englishMode = false; tts.setLanguage(Locale.forLanguageTag("tr-TR")); pickVoice(prefs.getString("voice", ""));
         }
         // Ses "Otomatik" ise internet durumuna göre en doğal sesi yeniden seç (internet gidip gelebilir)
         else if (prefs.getString("voice", "").isEmpty()) pickVoice("");
@@ -478,7 +488,7 @@ public class MainActivity extends Activity {
                 android.os.VibratorManager vm = (android.os.VibratorManager) getSystemService(VIBRATOR_MANAGER_SERVICE);
                 v = vm == null ? null : vm.getDefaultVibrator();
             } else {
-                v = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE);
+                v = legacyVibrator();
             }
             if (v == null || !v.hasVibrator()) return;
             v.vibrate(android.os.VibrationEffect.createWaveform(pattern, -1));
@@ -620,7 +630,7 @@ public class MainActivity extends Activity {
             if (!dir.exists() && !dir.mkdirs()) throw new IOException("klasör");
             File part = new File(dir, "doc.pdf.part");
 
-            HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+            HttpURLConnection c = (HttpURLConnection) java.net.URI.create(url).toURL().openConnection();
             c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) PuhuRota/1.0");
             c.setConnectTimeout(20000);
             c.setReadTimeout(60000);
@@ -789,7 +799,7 @@ public class MainActivity extends Activity {
                     if (c != null) c.setSystemBarsAppearance(dark ? 0 : WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
                             WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
                 } else {
-                    getWindow().setNavigationBarColor(bg);
+                    legacyNavBarColor(bg);
                 }
             });
         }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Puhu Rota öne çıkan görsel</title>
+<style>
+  html, body { margin: 0; width: 512px; height: 250px; overflow: hidden; font-family: "Segoe UI", "Nunito", system-ui, sans-serif; }
+  #bg { position: absolute; inset: 0; background: linear-gradient(120deg, #8B5CF6, #4F46E5 45%, #1E1B4B); }
+  #bg i { position: absolute; border-radius: 50%; background: rgba(255,255,255,.08); }
+  #bg s { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #FFD166; }
+  #icon { position: absolute; left: 30px; top: 33px; width: 184px; height: 184px; border-radius: 42px; overflow: hidden; box-shadow: 0 14px 34px rgba(10,6,40,.45); }
+  #icon img { width: 100%; height: 100%; display: block; }
+  #txt { position: absolute; left: 240px; right: 18px; top: 50%; transform: translateY(-50%); color: #fff; }
+  #txt h1 { margin: 0; font-size: 44px; font-weight: 900; letter-spacing: -.5px; line-height: 1.05; }
+  #txt h2 { margin: 4px 0 10px; font-size: 18px; font-weight: 800; color: #FFD166; }
+  .chip { display: inline-block; background: rgba(255,255,255,.16); border-radius: 99px; padding: 2px 9px; margin: 3px 3px 0 0; font-size: 11.5px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="bg"><i style="width:220px;height:220px;right:-70px;top:-90px"></i><i style="width:140px;height:140px;left:180px;bottom:-80px"></i>
+  <s style="left:226px;top:30px"></s><s style="left:470px;top:210px"></s><s style="left:300px;top:226px"></s><s style="left:20px;top:14px"></s></div>
+<div id="icon"><img id="ic" src="/__icon.svg" alt=""></div>
+<div id="txt">
+  <h1>Puhu Rota</h1>
+  <h2>8. sınıf LGS hazırlık</h2>
+  <p style="margin:0"><span class="chip">✍️ Tahtada anlatım</span><span class="chip">📊 Deneme + puan</span><span class="chip">🔥 Challenge</span><span class="chip">📂 MEB LGS'leri</span></p>
+</div>
+<script>
+window.ready = new Promise(r => { const i = document.getElementById("ic"); if (i.complete) r("ok"); else i.onload = () => r("ok"); });
+</script>
+</body>
+</html>

@@ -27,7 +27,7 @@
       ["t", "**Örtülü anlam**: cümlede açıkça söylenmeyen ama sezdirilen anlamdır. 'Bu sefer de geç kalmadın.' cümlesi kişinin daha önce de geç kalmadığını sezdirir."]
     ]
   });
-  R.q("trk-8-cumlede-anlam", 2, "Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?", ["Yollar buz tuttuğu için okullar tatil edildi.", "Hava kararınca eve döndük.", "Sağlıklı kalmak için her gün yürüyor.", "Çok yorulduğundan erken uyudu."], "C", "'Sağlıklı kalmak amacıyla yürüyor' denebilir; yürümenin amacı belirtildiği için amaç-sonuçtur. A ve D neden-sonuç cümlesidir.");
+  R.q("trk-8-cumlede-anlam", 2, "Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?", ["Yollar buz tuttuğu için okullar tatil edildi.", "Hava kararınca eve döndük.", "Sağlıklı kalmak için her gün yürüyor.", "Çok yorulduğundan erken uyudu."], "C", "'Sağlıklı kalmak amacıyla yürüyor' denebilir; yürümenin amacı belirtildiği için amaç-sonuçtur. 'Buz tuttuğu için' ve 'yorulduğundan' ifadeleri ise neden bildirir; o cümleler neden-sonuçtur.");
   R.q("trk-8-cumlede-anlam", 2, "Aşağıdaki cümlelerin hangisi nesnel bir yargıdır?", ["Bu film yılın en sürükleyici yapımı.", "Kitabın kapağı insanı hemen içine çekiyor.", "Roman, 1950 yılında yayımlanmıştır.", "Yazarın üslubu çok akıcı."], "C", "Yayımlanma tarihi kanıtlanabilir bir bilgidir. Diğer seçenekler kişisel değerlendirme içerir.");
   R.q("trk-8-cumlede-anlam", 3, "'Bu yıl da kütüphaneyi en çok kullanan öğrenci Defne oldu.' cümlesinden aşağıdakilerin hangisi çıkarılabilir?", ["Defne kütüphaneyi ilk kez kullanmıştır.", "Defne daha önce de kütüphaneyi en çok kullanan öğrenci olmuştur.", "Kütüphanede çok az kitap vardır.", "Defne kitap okumayı sevmez."], "B", "'Bu yıl da' ifadesindeki 'da' bağlacı, durumun daha önce de yaşandığını sezdirir.");
   R.q("trk-8-cumlede-anlam", 2, "Aşağıdaki cümlelerin hangisinde koşul-sonuç ilişkisi vardır?", ["Erken yatarsan sabah dinç uyanırsın.", "Yağmur yağdığı için şemsiye aldı.", "Ödevini bitirip parka gitti.", "Kardeşine yardım etmek için geldi."], "A", "Dinç uyanmak, erken yatma şartına bağlanmıştır; '-sa/-se' eki koşul bildirir.");
@@ -60,7 +60,7 @@
   });
   R.q("trk-8-fiilimsiler", 2, "'Pencereden bakan çocuk, yağmurun dinmesini bekliyordu.' cümlesindeki fiilimsilerin türü sırasıyla hangisidir?", ["Sıfat-fiil, isim-fiil", "İsim-fiil, zarf-fiil", "Zarf-fiil, sıfat-fiil", "Sıfat-fiil, zarf-fiil"], "A", "'Bakan' (-an) çocuğu niteleyen sıfat-fiildir. 'Dinmesini' (-me) isim-fiildir.");
   R.q("trk-8-fiilimsiler", 2, "Aşağıdaki cümlelerin hangisinde zarf-fiil vardır?", ["Okuduğum kitabı arkadaşıma verdim.", "Yüzmek en sevdiğim spordur.", "Kapıyı açınca içeri serin bir hava doldu.", "Yanan ışıkları söndürdü."], "C", "'Açınca' (-ınca) eylemin zamanını bildiren zarf-fiildir.");
-  R.q("trk-8-fiilimsiler", 3, "Aşağıdaki cümlelerin hangisinde fiilimsi yoktur?", ["Gülerek yanımıza geldi.", "Akşam erkenden uyudu.", "Okunacak kitaplar masada duruyor.", "Koşmak ona iyi geliyor."], "B", "B'de 'uyudu' çekimli fiildir, başka fiilimsi yoktur. A'da 'gülerek', C'de 'okunacak', D'de 'koşmak' fiilimsidir.");
+  R.q("trk-8-fiilimsiler", 3, "Aşağıdaki cümlelerin hangisinde fiilimsi yoktur?", ["Gülerek yanımıza geldi.", "Akşam erkenden uyudu.", "Okunacak kitaplar masada duruyor.", "Koşmak ona iyi geliyor."], "B", "'Akşam erkenden uyudu.' cümlesinde 'uyudu' çekimli fiildir, başka fiilimsi yoktur. Diğer cümlelerdeki 'gülerek' (zarf-fiil), 'okunacak' (sıfat-fiil) ve 'koşmak' (isim-fiil) fiilimsidir.");
 
   R.topic({
     id: "trk-8-ogeler", subject: "turkce", title: "Cümlenin Ögeleri", outcomeCodes: ["T.8.4.2"],
@@ -86,7 +86,7 @@
       ["t", "Kurum, kuruluş, kitap ve dergi adları ile tarihî olay adları büyük harfle başlar: 'Türk Dil Kurumu', 'Kurtuluş Savaşı'. Mevsim ve ay adları belirli bir tarih bildirmiyorsa küçük yazılır."]
     ]
   });
-  R.q("trk-8-yazim-noktalama", 2, "Aşağıdaki cümlelerin hangisinde bir yazım yanlışı vardır?", ["Sınavda da başarılı oldu.", "Bu kitabı sende okumalısın.", "Evde kimse yoktu.", "Biliyorum ki sen haklısın."], "B", "'Sen de' bağlaçtır, ayrı yazılmalıdır: 'Bu kitabı sen de okumalısın.' A'daki 'sınavda' hâl ekidir ve bitişik yazılır; 'da' ise bağlaçtır.");
+  R.q("trk-8-yazim-noktalama", 2, "Aşağıdaki cümlelerin hangisinde bir yazım yanlışı vardır?", ["Sınavda da başarılı oldu.", "Bu kitabı sende okumalısın.", "Evde kimse yoktu.", "Biliyorum ki sen haklısın."], "B", "'Sen de' bağlaçtır, ayrı yazılmalıdır: 'Bu kitabı sen de okumalısın.' 'Sınavda da başarılı oldu.' cümlesindeki 'sınavda' bulunma hâl ekini alır ve bitişik yazılır; ondan sonra gelen 'da' ise bağlaçtır ve ayrı yazılmıştır.");
   R.q("trk-8-yazim-noktalama", 2, "'Bahçede elma, armut ( ) erik ağaçları vardı ( ) kayısı ağacı yoktu.' cümlesinde boş bırakılan yerlere sırasıyla hangi noktalama işaretleri gelmelidir?", ["(,) (;)", "(;) (,)", "(:) (,)", "(,) (:)"], "A", "Eş görevli sözcükleri virgül ayırır. Ögeleri arasında virgül bulunan iki cümleyi ise noktalı virgül ayırır.");
   R.q("trk-8-yazim-noktalama", 1, "Aşağıdakilerin hangisinde kesme işareti doğru kullanılmıştır?", ["Ankara'ya gittik.", "Okul'a gittik.", "Kitap'ı okudum.", "Masa'nın üstü."], "A", "Kesme işareti özel adlara gelen ekleri ayırır. Okul, kitap, masa özel ad değildir.");
 

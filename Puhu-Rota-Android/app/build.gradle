@@ -22,7 +22,8 @@ android {
         applicationId 'com.puhu.rota'
         minSdk 26
         targetSdk 36
-        // Play Store'a her yeni yüklemede versionCode bir artırılmalıdır.
+        // Play Store'a her yeni yüklemede versionCode bir artırılmalıdır; versionName kullanıcıya görünür (1.0.0, 1.0.1, 1.1.0 …).
+        // Her sürüm için Puhu-Rota-Android/surum-notlari-<versionName>.txt yazılır (Play Console › Sürüm notları, en çok 500 karakter).
         versionCode 1
         versionName '1.0.0'
     }
@@ -39,6 +40,10 @@ android {
     }
 
     buildTypes {
+        // Test APK'sının sürüm adında -dev görünür (Play Store sürümünden ayırt etmek için)
+        debug {
+            versionNameSuffix '-dev'
+        }
         release {
             minifyEnabled false
             debuggable false
@@ -87,3 +92,6 @@ tasks.register('minifyWww', Exec) {
     commandLine 'node', 'minify-www.js', wwwSrc.absolutePath, new File(minAssets, 'www').absolutePath
 }
 tasks.matching { it.name in ['preReleaseBuild', 'mergeReleaseAssets', 'generateReleaseLintVitalReportModel', 'lintVitalAnalyzeRelease'] }.configureEach { dependsOn 'minifyWww' }
+
+// Eski (deprecated) API kullanımlarını derlemede ayrıntılı göster
+tasks.withType(JavaCompile).configureEach { options.compilerArgs << "-Xlint:deprecation" }

@@ -1,0 +1,8 @@
+<tr-TR>
+• Puhu Rota'nın ilk sürümü: 8. sınıf öğrencileri için kişiye özel LGS hazırlığı
+• 6 ders, 32 konu anlatımı ve 424 özgün soru
+• Puhu Anlatıyor: kara tahtada konuşarak anlatım ve adım adım soru çözümü
+• LGS formatında denemeler ve MEB formülüyle tahmini LGS puanı
+• MEB'in 2020–2026 LGS kitapçıkları ve optik form
+• Günün Challenge'ı, arkadaşlarla sıralama ve ana ekran widget'ı
+</tr-TR>
